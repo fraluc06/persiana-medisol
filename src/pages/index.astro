@@ -584,6 +584,12 @@ const audiences = [
     background: var(--yellow);
     box-shadow: none;
     transform: rotate(7deg);
+    animation: badge-float 4s ease-in-out infinite;
+  }
+
+  @keyframes badge-float {
+    0%, 100% { transform: rotate(7deg) translateY(0); }
+    50% { transform: rotate(7deg) translateY(-6px); }
   }
 
   .experience-badge strong {
