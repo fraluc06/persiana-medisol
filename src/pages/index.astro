@@ -7,7 +7,15 @@ import PartnerMap from '../components/PartnerMap.astro';
 import Footer from '../components/Footer.astro';
 import weatherImage from '../assets/persiana-dettaglio.jpg';
 import companyImage from '../assets/azienda-medisol.jpg';
-
+import casaPioggia from '../assets/casa-mediterranea-pioggia.png';
+import casaAutunno from '../assets/casa-mediterranea-autunno.png';
+import facciataBalcone from '../assets/facciata-italiana-balcone.png';
+import facciataVerde from '../assets/facciata-mediterranea-verde.png';
+import facciataLanterna from '../assets/facciata-mediterranea-lanterna.png';
+import facciataNotte from '../assets/facciata-mediterranea-notte.png';
+import facciataMed from '../assets/facciata-mediterranea.png';
+import finestraBlu from '../assets/finestra-blu-bouganville.png';
+import finestraFiori from '../assets/finestra-fiori-campagna.png';
 const audiences = [
   {
     title: 'Professionisti del progetto',
@@ -272,6 +280,81 @@ const audiences = [
     </section>
 
     <PartnerMap />
+
+    <section class="section emotion-section" id="emozioni">
+      <div class="container">
+        <div class="section-heading section-heading--center">
+          <span class="eyebrow">Ogni luogo, ogni stagione</span>
+          <h2>Persiana Medisol, per ogni casa.</h2>
+          <p>Dal centro storico alla casa al mare, dalla campagna alla villa in collina: la persiana Medisol si adatta a ogni contesto abitativo, in ogni luce e in ogni stagione.</p>
+        </div>
+        <div class="emotion-grid">
+          <figure class="emotion-card" data-reveal>
+            <Image src={casaPioggia} alt="Casa mediterranea sotto la pioggia" widths={[480, 720, 960]} sizes="(max-width: 768px) 100vw, 33vw" format="webp" quality={85} loading="lazy" />
+            <figcaption>
+              <strong>Sotto la pioggia</strong>
+              <span>La casa mediterranea resta protetta e asciutta, anche quando il cielo si fa grigio.</span>
+            </figcaption>
+          </figure>
+          <figure class="emotion-card" data-reveal>
+            <Image src={casaAutunno} alt="Casa mediterranea tra le foglie d'autunno" widths={[480, 720, 960]} sizes="(max-width: 768px) 100vw, 33vw" format="webp" quality={85} loading="lazy" />
+            <figcaption>
+              <strong>Autunno dorato</strong>
+              <span>Le foglie cadono, la persiana resta: solidità che attraversa le stagioni.</span>
+            </figcaption>
+          </figure>
+          <figure class="emotion-card" data-reveal>
+            <Image src={facciataBalcone} alt="Facciata italiana elegante con balcone fiorito" widths={[480, 720, 960]} sizes="(max-width: 768px) 100vw, 33vw" format="webp" quality={85} loading="lazy" />
+            <figcaption>
+              <strong>Centro storico</strong>
+              <span>Eleganza italiana e fiori sul balcone: la persiana che rispetta l'architettura.</span>
+            </figcaption>
+          </figure>
+          <figure class="emotion-card" data-reveal>
+            <Image src={facciataVerde} alt="Facciata mediterranea con imposte verdi aperte" widths={[480, 720, 960]} sizes="(max-width: 768px) 100vw, 33vw" format="webp" quality={85} loading="lazy" />
+            <figcaption>
+              <strong>Imposte aperte sul mare</strong>
+              <span>Luce e privacy in equilibrio, con il verde che dialoga con la natura.</span>
+            </figcaption>
+          </figure>
+          <figure class="emotion-card" data-reveal>
+            <Image src={facciataLanterna} alt="Facciata mediterranea illuminata da lanterna" widths={[480, 720, 960]} sizes="(max-width: 768px) 100vw, 33vw" format="webp" quality={85} loading="lazy" />
+            <figcaption>
+              <strong>Sera mediterranea</strong>
+              <span>La lanterna accende la facciata: la persiana Medisol accoglie la notte.</span>
+            </figcaption>
+          </figure>
+          <figure class="emotion-card" data-reveal>
+            <Image src={facciataNotte} alt="Facciata mediterranea illuminata di notte" widths={[480, 720, 960]} sizes="(max-width: 768px) 100vw, 33vw" format="webp" quality={85} loading="lazy" />
+            <figcaption>
+              <strong>Notte sicura</strong>
+              <span>Quando il sole tramonta, la persiana protegge il riposo.</span>
+            </figcaption>
+          </figure>
+          <figure class="emotion-card" data-reveal>
+            <Image src={facciataMed} alt="Facciata mediterranea" widths={[480, 720, 960]} sizes="(max-width: 768px) 100vw, 33vw" format="webp" quality={85} loading="lazy" />
+            <figcaption>
+              <strong>Semplicità mediterranea</strong>
+              <span>Linee pulite e resistenza: la bellezza che non passa di moda.</span>
+            </figcaption>
+          </figure>
+          <figure class="emotion-card" data-reveal>
+            <Image src={finestraBlu} alt="Finestra blu e bouganville mediterranea" widths={[480, 720, 960]} sizes="(max-width: 768px) 100vw, 33vw" format="webp" quality={85} loading="lazy" />
+            <figcaption>
+              <strong>Blu e bouganville</strong>
+              <span>Colori che raccontano il mare, protetti da una persiana che dura.</span>
+            </figcaption>
+          </figure>
+          <figure class="emotion-card" data-reveal>
+            <Image src={finestraFiori} alt="Finestra mediterranea tra fiori e campagna" widths={[480, 720, 960]} sizes="(max-width: 768px) 100vw, 33vw" format="webp" quality={85} loading="lazy" />
+            <figcaption>
+              <strong>Tra fiori e campagna</strong>
+              <span>Ogni paesaggio trova la sua persiana: Medisol, per ogni casa.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
 
     <section class="section contact-section" id="contatti">
       <div class="contact-pattern" aria-hidden="true"></div>
@@ -1138,6 +1221,63 @@ const audiences = [
     border-radius: 0;
     background: var(--yellow);
     box-shadow: none;
+  }
+
+  .emotion-section {
+    background: var(--surface);
+  }
+
+  .emotion-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .emotion-card {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  .emotion-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+  }
+
+  .emotion-card figcaption {
+    padding: 16px 18px;
+  }
+
+  .emotion-card strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--blue-ink);
+    font-size: 0.88rem;
+    font-weight: 800;
+  }
+
+  .emotion-card span {
+    color: var(--muted);
+    font-size: 0.75rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .emotion-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .emotion-grid {
+      grid-template-columns: 1fr;
+    }
+    .emotion-card img {
+      height: 220px;
+    }
   }
 
   .contact-section {
