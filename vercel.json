@@ -1,9 +1,3 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "services": {
-    "app": {
-      "root": ".",
-      "framework": "astro"
-    }
-  }
+  "$schema": "https://openapi.vercel.sh/vercel.json"
 }
