@@ -426,6 +426,13 @@ p, li {
   width: 6px;
   height: 100vh;
   background: var(--blue-deep);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 19px,
+    rgba(255, 255, 255, 0.25) 19px,
+    rgba(255, 255, 255, 0.25) 20px
+  );
 }
 
 .scroll-rail__thumb {
