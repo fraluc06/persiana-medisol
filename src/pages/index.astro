@@ -361,57 +361,47 @@ const audiences = [
     </section>
 
     <section class="section process-section" id="processo">
-      <div class="container">
-        <div class="section-heading section-heading--center" data-reveal>
+      <div class="container process-layout">
+        <div class="process-intro" data-reveal>
           <h2>Dall’alluminio al risultato finale.</h2>
           <p>Un ciclo produttivo preciso e verificato, che unisce qualità dei materiali, standard tecnici rigorosi e una rete selezionata di professionisti.</p>
+          <p class="process-summary">Tre passaggi lineari, dal profilo estruso fino all’installazione sulla tua facciata.</p>
         </div>
 
-        <div class="process-grid">
-          <article class="process-card" data-reveal>
-            <div class="process-top">
-              <span class="process-number">01</span>
-              <span class="process-icon">
-                <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="m14 3 10 5.5v11L14 25 4 19.5v-11L14 3Z" stroke-linejoin="round" />
-                  <path d="m4 8.5 10 5.6 10-5.6M14 14v11M9 6l10 5.5" stroke-linejoin="round" />
-                </svg>
-              </span>
+        <ol class="process-timeline">
+          <li class="process-step" data-reveal>
+            <span class="process-marker" aria-hidden="true">01</span>
+            <div class="process-body">
+              <div class="process-body-head">
+                <h3>Componenti di qualità</h3>
+                <span class="process-tag">Standard QUALICOAT</span>
+              </div>
+              <p>I profilati vengono progettati ed estrusi secondo protocolli di qualità certificata. Le finiture superficiali seguono lo standard europeo QUALICOAT per resistere a sole, pioggia e salsedine.</p>
             </div>
-            <h3>Componenti di qualità</h3>
-            <p>I profilati vengono prodotti secondo protocolli di qualità certificata e specifiche tecniche di progettazione. Le finiture superficiali seguono lo standard QUALICOAT.</p>
-            <span class="process-tag">Materia e finitura</span>
-          </article>
+          </li>
 
-          <article class="process-card" data-reveal>
-            <div class="process-top">
-              <span class="process-number">02</span>
-              <span class="process-icon">
-                <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M14 3 5 7v6c0 5.3 3.6 9.6 9 12 5.4-2.4 9-6.7 9-12V7l-9-4Z" stroke-linejoin="round" />
-                  <path d="m9 14 3.2 3.2L19.5 10" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
+          <li class="process-step" data-reveal>
+            <span class="process-marker process-marker--accent" aria-hidden="true">02</span>
+            <div class="process-body">
+              <div class="process-body-head">
+                <h3>Realizzazione in conformità</h3>
+                <span class="process-tag">Normativa CE · Classe 6</span>
+              </div>
+              <p>I nostri partner assemblano le persiane secondo rigidi standard costruttivi, con verifiche tecniche e test prestazionali in conformità alla normativa CE sulle chiusure oscuranti.</p>
             </div>
-            <h3>Realizzazione in conformità</h3>
-            <p>I nostri partner realizzano le persiane secondo rigidi standard costruttivi, con verifiche tecniche e test prestazionali, in conformità alla normativa CE sulle chiusure oscuranti.</p>
-            <span class="process-tag">Controllo e conformità</span>
-          </article>
+          </li>
 
-          <article class="process-card" data-reveal>
-            <div class="process-top">
-              <span class="process-number">03</span>
-              <span class="process-icon">
-                <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
-                  <path d="M10 13a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM19 11a3 3 0 1 0 0-6M3 24v-2a7 7 0 0 1 14 0v2M19 15a6 6 0 0 1 6 6v3" stroke-linecap="round" />
-                </svg>
-              </span>
+          <li class="process-step" data-reveal>
+            <span class="process-marker" aria-hidden="true">03</span>
+            <div class="process-body">
+              <div class="process-body-head">
+                <h3>Serramentisti partner affidabili</h3>
+                <span class="process-tag">Rete autorizzata</span>
+              </div>
+              <p>La posa in opera è affidata esclusivamente a produttori autorizzati Medisol: professionisti qualificati che curano rilievo misure, installazione e assistenza nel tempo.</p>
             </div>
-            <h3>Serramentisti partner affidabili</h3>
-            <p>I produttori autorizzati Medisol sono professionisti qualificati. Trova il serramentista più vicino a te e richiedi persiane originali Medisol.</p>
-            <span class="process-tag">Competenza e fiducia</span>
-          </article>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -1318,85 +1308,119 @@ const audiences = [
     line-height: 1.75;
   }
 
-  /* Process */
+  /* Process — Open Architectural Timeline (No Cards) */
   .process-section {
     background: var(--surface);
   }
 
-  .process-grid {
+  .process-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(40px, 6vw, 88px);
+    align-items: start;
+  }
+
+  .process-intro {
+    position: sticky;
+    top: 120px;
+  }
+
+  .process-intro h2 {
+    margin-bottom: 22px;
+    font-size: clamp(2.25rem, 4.2vw, 3.6rem);
+  }
+
+  .process-intro p {
+    max-width: 44ch;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .process-summary {
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--blue-ink) !important;
+    font-size: 0.88rem !important;
+    font-weight: 700;
+  }
+
+  .process-timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .process-step {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 22px;
+    grid-template-columns: 76px minmax(0, 1fr);
+    gap: 24px;
+    padding-block: clamp(28px, 3.5vw, 42px);
+    border-bottom: 1px solid var(--line);
   }
 
-  .process-card {
-    position: relative;
+  .process-marker {
     display: flex;
-    min-height: 360px;
-    flex-direction: column;
-    padding: clamp(28px, 3vw, 40px);
-    border: 1px solid var(--line);
-    background: var(--card);
-  }
-
-  .process-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 36px;
-  }
-
-  .process-number {
+    align-items: flex-start;
     color: var(--blue);
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
+    font-size: clamp(2rem, 3vw, 2.75rem);
+    font-weight: 760;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
     font-variant-numeric: tabular-nums;
   }
 
-  .process-icon {
-    display: grid;
-    width: 54px;
-    height: 54px;
-    color: var(--blue);
-    background: var(--blue-soft);
-    place-items: center;
-  }
-
-  .process-card:nth-child(2) .process-icon {
+  .process-marker--accent {
     color: var(--blue-ink);
-    background: var(--yellow-soft);
+    position: relative;
   }
 
-  .process-icon svg {
-    width: 26px;
-    height: 26px;
+  .process-marker--accent::after {
+    position: absolute;
+    left: 0;
+    top: 48px;
+    width: 28px;
+    height: 4px;
+    background: var(--yellow);
+    content: '';
   }
 
-  .process-card h3 {
+  .process-body-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px 18px;
     margin-bottom: 14px;
-    font-size: 1.38rem;
   }
 
-  .process-card p {
-    margin-bottom: 26px;
+  .process-body h3 {
+    margin: 0;
+    font-size: clamp(1.28rem, 2vw, 1.55rem);
+    line-height: 1.2;
+  }
+
+  .process-body p {
+    max-width: 58ch;
+    margin: 0;
     color: var(--muted);
-    font-size: 0.88rem;
+    font-size: 0.94rem;
     line-height: 1.75;
   }
 
   .process-tag {
     display: inline-flex;
-    align-self: flex-start;
-    margin-top: auto;
-    padding: 7px 11px;
+    padding: 5px 10px;
+    border: 1px solid var(--line);
     color: var(--blue);
-    background: var(--blue-soft);
+    background: var(--card);
     font-size: 0.75rem;
     font-weight: 750;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
   }
 
   /* Audience */
@@ -1750,16 +1774,13 @@ const audiences = [
       max-width: 660px;
     }
 
-    .process-grid {
+    .process-layout {
       grid-template-columns: 1fr;
+      gap: 36px;
     }
 
-    .process-card {
-      min-height: 0;
-    }
-
-    .process-top {
-      margin-bottom: 28px;
+    .process-intro {
+      position: static;
     }
 
     .contact-paths {
@@ -1898,6 +1919,17 @@ const audiences = [
 
     .technical-heading {
       margin-bottom: 38px;
+    }
+
+    .process-step {
+      grid-template-columns: 52px minmax(0, 1fr);
+      gap: 16px;
+      padding-block: 24px;
+    }
+
+    .process-marker--accent::after {
+      top: 38px;
+      width: 22px;
     }
 
     .audience-heading {
