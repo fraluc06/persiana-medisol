@@ -1228,9 +1228,16 @@ const audiences = [
   }
 
   .emotion-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
     gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 12px;
+  }
+
+  .emotion-card {
+    flex: 0 0 320px;
+    scroll-snap-align: start;
   }
 
   .emotion-card {
@@ -1266,14 +1273,14 @@ const audiences = [
   }
 
   @media (max-width: 900px) {
-    .emotion-grid {
-      grid-template-columns: repeat(2, 1fr);
+    .emotion-card {
+      flex: 0 0 280px;
     }
   }
 
   @media (max-width: 600px) {
-    .emotion-grid {
-      grid-template-columns: 1fr;
+    .emotion-card {
+      flex: 0 0 85vw;
     }
     .emotion-card img {
       height: 220px;
