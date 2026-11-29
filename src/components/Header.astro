@@ -5,7 +5,13 @@ import logo from '../assets/medisol-logo.png';
 const sectionPrefix = Astro.url.pathname === '/' ? '' : '/';
 const contactHref = `${sectionPrefix}#contatti`;
 
-const links = [
+const desktopLinks = [
+  { href: `${sectionPrefix}#contesti`, label: 'Contesti' },
+  { href: `${sectionPrefix}#persiana`, label: 'La persiana' },
+  { href: `${sectionPrefix}#processo`, label: 'Il processo' },
+];
+
+const mobileLinks = [
   { href: `${sectionPrefix}#contesti`, label: 'Contesti' },
   { href: `${sectionPrefix}#persiana`, label: 'La persiana' },
   { href: `${sectionPrefix}#processo`, label: 'Il processo' },
@@ -21,7 +27,7 @@ const links = [
     </a>
 
     <nav class="desktop-nav" aria-label="Navigazione principale">
-      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+      {desktopLinks.map((link) => <a href={link.href}>{link.label}</a>)}
     </nav>
 
     <div class="header-actions">
@@ -55,24 +61,25 @@ const links = [
           <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </a>
-    </div>
 
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Apri il menu" data-menu-toggle>
-      <span></span><span></span>
-    </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Apri il menu" data-menu-toggle>
+        <span></span><span></span>
+      </button>
+    </div>
   </div>
 </header>
 
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
   <nav class="mobile-nav container" aria-label="Navigazione mobile">
     <span class="mobile-label">Esplora</span>
-    {links.map((link, index) => (
+    {mobileLinks.map((link, index) => (
       <a href={link.href}><span>0{index + 1}</span>{link.label}</a>
     ))}
     <a class="mobile-partner" href={`${sectionPrefix}#rivenditori`}>Trova un produttore <span aria-hidden="true">↗</span></a>
     <a class="mobile-partner mobile-partner--secondary" href={contactHref}>Diventa partner <span aria-hidden="true">↗</span></a>
     <div class="mobile-contact">
       <span>Vuoi parlare con noi?</span>
+      <a href="tel:+390776811556">+39 0776 811556</a>
       <a href="mailto:info@medisol.it">info@medisol.it</a>
     </div>
   </nav>
@@ -84,12 +91,10 @@ const links = [
 
 <style>
   .site-header {
-    position: absolute;
+    position: sticky;
     z-index: 100;
     top: 0;
-    right: 0;
-    left: 0;
-    height: 94px;
+    height: 84px;
     border-bottom: 1px solid var(--line);
     background: var(--header-bg);
     backdrop-filter: blur(18px);
@@ -109,7 +114,6 @@ const links = [
     flex: 0 0 auto;
     align-items: center;
     padding: var(--logo-padding);
-    border-radius: 0;
     background: var(--logo-bg);
     transition: padding 240ms ease, background-color 240ms ease;
   }
@@ -118,16 +122,15 @@ const links = [
     display: flex;
     flex: 0 0 auto;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
   }
 
   .theme-toggle {
     display: grid;
-    width: 46px;
-    height: 46px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: 0;
     color: var(--blue-ink);
     background: var(--card);
     cursor: pointer;
@@ -165,20 +168,20 @@ const links = [
   }
 
   .brand img {
-    width: 188px;
+    width: 176px;
   }
 
   .desktop-nav {
     display: flex;
     align-items: center;
-    gap: clamp(20px, 2.3vw, 36px);
+    gap: clamp(20px, 2.5vw, 38px);
   }
 
   .desktop-nav a {
     position: relative;
     padding-block: 12px;
     color: var(--nav-muted);
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     font-weight: 700;
   }
 
@@ -188,7 +191,6 @@ const links = [
     bottom: 5px;
     left: 0;
     height: 2px;
-    border-radius: 0;
     background: var(--blue);
     content: '';
     transform: scaleX(0);
@@ -196,19 +198,12 @@ const links = [
     transition: transform 200ms ease;
   }
 
-  .desktop-nav a:hover {
-    color: var(--blue);
-  }
-
-  .desktop-nav a:hover::after {
-    transform: scaleX(1);
-    transform-origin: left;
-  }
-
+  .desktop-nav a:hover,
   .desktop-nav a.is-active {
     color: var(--blue);
   }
 
+  .desktop-nav a:hover::after,
   .desktop-nav a.is-active::after {
     transform: scaleX(1);
     transform-origin: left;
@@ -216,17 +211,16 @@ const links = [
 
   .header-cta {
     display: inline-flex;
-    min-height: 46px;
+    min-height: 44px;
     flex: 0 0 auto;
     align-items: center;
     gap: 10px;
-    padding: 11px 20px;
-    border-radius: 0;
+    padding: 10px 18px;
     color: var(--white);
     background: var(--blue-brand);
-    font-size: 0.79rem;
+    font-size: 0.8rem;
     font-weight: 800;
-    transition: background-color 180ms ease, transform 180ms ease;
+    transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease, transform 180ms ease;
   }
 
   .header-cta--secondary {
@@ -262,20 +256,19 @@ const links = [
     }
 
     .desktop-nav a {
-      font-size: 0.76rem;
+      font-size: 0.8rem;
     }
   }
 
   @media (max-width: 960px) {
     .site-header {
-      position: absolute;
-      height: 80px;
+      height: 76px;
       backdrop-filter: none;
       -webkit-backdrop-filter: none;
     }
 
     .brand img {
-      width: 166px;
+      width: 158px;
       height: auto;
     }
 
@@ -286,15 +279,14 @@ const links = [
 
     .menu-toggle {
       display: flex;
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 7px;
       padding: 0;
       border: 1px solid var(--line);
-      border-radius: 0;
       background: var(--card);
       cursor: pointer;
     }
@@ -302,7 +294,6 @@ const links = [
     .menu-toggle span {
       width: 19px;
       height: 2px;
-      border-radius: 0;
       background: var(--blue-ink);
       transition: transform 200ms ease;
     }
@@ -318,7 +309,7 @@ const links = [
     .mobile-menu {
       position: fixed;
       z-index: 90;
-      top: 80px;
+      top: 76px;
       right: 0;
       bottom: 0;
       left: 0;
@@ -342,11 +333,11 @@ const links = [
       display: flex;
       min-height: 100%;
       flex-direction: column;
-      padding-block: 44px 32px;
+      padding-block: 36px 32px;
     }
 
     .mobile-label {
-      margin-bottom: 20px;
+      margin-bottom: 16px;
       color: #a9c2d6;
       font-size: 0.75rem;
       font-weight: 800;
@@ -358,12 +349,12 @@ const links = [
       display: flex;
       align-items: baseline;
       gap: 18px;
-      padding-block: 15px;
+      padding-block: 14px;
       border-bottom: 1px solid rgb(255 255 255 / 12%);
       color: var(--white);
-      font-size: clamp(1.65rem, 6vw, 2.35rem);
+      font-size: clamp(1.5rem, 6vw, 2.2rem);
       font-weight: 650;
-      letter-spacing: -0.04em;
+      letter-spacing: -0.03em;
     }
 
     .mobile-nav > a > span {
@@ -377,9 +368,8 @@ const links = [
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 28px;
-      padding: 16px 20px;
-      border-radius: 0;
+      margin-top: 24px;
+      padding: 15px 20px;
       color: var(--blue-deep);
       background: var(--yellow);
       font-size: 0.9rem;
@@ -395,22 +385,24 @@ const links = [
 
     .mobile-partner > span {
       color: inherit !important;
-      font-size: 1.3rem !important;
+      font-size: 1.2rem !important;
     }
 
     .mobile-contact {
       display: flex;
       flex-direction: column;
+      gap: 6px;
       margin-top: auto;
-      padding-top: 40px;
+      padding-top: 32px;
       color: #a9c2d6;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
     }
 
     .mobile-contact a {
       color: var(--white);
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 650;
+      padding-block: 4px;
     }
   }
 </style>

@@ -8,9 +8,8 @@ const mapExternalUrl = `https://www.google.com/maps/d/viewer?mid=${mapId}`;
   <div class="container">
     <div class="partner-map-heading" data-reveal>
       <div class="section-heading">
-        <span class="eyebrow">Rete Medisol</span>
         <h2 id="partner-map-title">Cerca i produttori autorizzati vicino a te.</h2>
-        <p>Esplora la mappa e seleziona un segnaposto per trovare il serramentista partner più vicino a te.</p>
+        <p>Esplora la rete Medisol in Italia e seleziona un segnaposto per trovare il serramentista partner nella tua zona.</p>
       </div>
       <a
         class="map-external-link"
@@ -26,7 +25,16 @@ const mapExternalUrl = `https://www.google.com/maps/d/viewer?mid=${mapId}`;
       </a>
     </div>
 
-    <div class="map-frame" data-reveal>
+    <div class="map-frame" data-reveal data-map-container>
+      <div class="map-guard" data-map-guard>
+        <button type="button" class="map-activate-btn" data-map-activate>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M12 21s-6-5.4-6-10a6 6 0 1 1 12 0c0 4.6-6 10-6 10Z" stroke-linejoin="round" />
+            <circle cx="12" cy="11" r="2.2" />
+          </svg>
+          Attiva la mappa interattiva
+        </button>
+      </div>
       <iframe
         src={mapEmbedUrl}
         title="Mappa dei produttori autorizzati Medisol"
@@ -35,8 +43,40 @@ const mapExternalUrl = `https://www.google.com/maps/d/viewer?mid=${mapId}`;
         allowfullscreen
       ></iframe>
     </div>
+
+    <div class="map-fallbacks" data-reveal>
+      <div class="map-fallback-item">
+        <strong>Non trovi un produttore vicino al tuo comune?</strong>
+        <p>Scrivici la tua zona o chiamaci al <a href="tel:+390776811556">+39 0776 811556</a>: ti segnaliamo il serramentista partner più vicino.</p>
+      </div>
+      <div class="map-fallback-item">
+        <strong>La tua provincia non è ancora coperta?</strong>
+        <p>Se sei un serramentista, <a href="#contatti">candidati come produttore autorizzato Medisol</a>.</p>
+      </div>
+    </div>
   </div>
 </section>
+
+<script>
+  const mapContainer = document.querySelector('[data-map-container]');
+  const mapGuard = document.querySelector('[data-map-guard]');
+  const mapActivate = document.querySelector('[data-map-activate]');
+
+  if (mapContainer && mapGuard && mapActivate) {
+    mapActivate.addEventListener('click', () => {
+      mapGuard.setAttribute('hidden', '');
+      mapContainer.classList.add('is-active');
+    });
+
+    // Re-enable scroll protection when pointer leaves the map on desktop
+    mapContainer.addEventListener('mouseleave', () => {
+      if (mapContainer.classList.contains('is-active')) {
+        mapGuard.removeAttribute('hidden');
+        mapContainer.classList.remove('is-active');
+      }
+    });
+  }
+</script>
 
 <style>
   .partner-map-section {
@@ -64,10 +104,9 @@ const mapExternalUrl = `https://www.google.com/maps/d/viewer?mid=${mapId}`;
     gap: 10px;
     padding: 11px 18px;
     border: 1px solid var(--line);
-    border-radius: 0;
     color: var(--blue-ink);
     background: var(--card);
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 750;
     white-space: nowrap;
     transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
@@ -85,18 +124,100 @@ const mapExternalUrl = `https://www.google.com/maps/d/viewer?mid=${mapId}`;
   }
 
   .map-frame {
+    position: relative;
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 0;
     background: var(--card);
-    box-shadow: none;
+  }
+
+  .map-guard {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 20px;
+    background: linear-gradient(180deg, transparent 58%, rgb(6 46 80 / 28%) 100%);
+  }
+
+  .map-guard[hidden] {
+    display: none;
+  }
+
+  .map-activate-btn {
+    display: inline-flex;
+    min-height: 46px;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border: 1px solid var(--yellow);
+    color: var(--white);
+    background: var(--blue-deep);
+    font-size: 0.84rem;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  .map-activate-btn:hover {
+    color: var(--blue-deep);
+    background: var(--yellow);
+  }
+
+  .map-activate-btn svg {
+    width: 18px;
+    height: 18px;
   }
 
   .map-frame iframe {
     display: block;
     width: 100%;
-    height: clamp(400px, 50vw, 560px);
+    height: clamp(400px, 48vw, 540px);
     border: 0;
+  }
+
+  .map-fallbacks {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-right: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-left: 1px solid var(--line);
+    background: var(--card);
+  }
+
+  .map-fallback-item {
+    padding: 20px 24px;
+  }
+
+  .map-fallback-item + .map-fallback-item {
+    border-left: 1px solid var(--line);
+  }
+
+  .map-fallback-item strong {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--blue-ink);
+    font-size: 0.88rem;
+    font-weight: 750;
+  }
+
+  .map-fallback-item p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .map-fallback-item a {
+    color: var(--blue);
+    font-weight: 750;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .map-fallback-item a:hover {
+    color: var(--blue-ink);
   }
 
   @media (max-width: 700px) {
@@ -109,7 +230,22 @@ const mapExternalUrl = `https://www.google.com/maps/d/viewer?mid=${mapId}`;
     }
 
     .map-frame iframe {
-      height: 420px;
+      height: 380px;
+    }
+
+    .map-guard {
+      align-items: center;
+      justify-content: center;
+      background: rgb(6 46 80 / 22%);
+    }
+
+    .map-fallbacks {
+      grid-template-columns: 1fr;
+    }
+
+    .map-fallback-item + .map-fallback-item {
+      border-top: 1px solid var(--line);
+      border-left: 0;
     }
   }
 </style>

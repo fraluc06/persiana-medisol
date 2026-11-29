@@ -15,10 +15,11 @@ const contactHref = `${sectionPrefix}#contatti`;
           <Image src={logo} alt="Persiana Medisol" width={210} height={45} loading="lazy" />
         </a>
         <p>Anima forte che dura una vita.<br />Profili in alluminio per persiane di alta qualità.</p>
+        <p class="footer-address">Medisol S.r.l. · Via dell’Industria, snc — 03039 Sora (FR), Italia</p>
       </div>
 
       <div class="footer-column">
-        <h2>Esplora</h2>
+        <p class="footer-heading">Esplora</p>
         <a href={`${sectionPrefix}#contesti`}>Contesti</a>
         <a href={`${sectionPrefix}#persiana`}>La persiana</a>
         <a href={`${sectionPrefix}#processo`}>Il processo</a>
@@ -27,16 +28,16 @@ const contactHref = `${sectionPrefix}#contatti`;
       </div>
 
       <div class="footer-column">
-        <h2>Parliamone</h2>
+        <p class="footer-heading">Contatti diretti</p>
         <a class="footer-email" href="mailto:info@medisol.it">info@medisol.it</a>
+        <a class="footer-phone" href="tel:+390776811556">+39 0776 811556</a>
         <a href={contactHref}>Richiedi informazioni</a>
         <a href={contactHref}>Diventa produttore partner</a>
       </div>
-
     </div>
 
     <div class="footer-bottom">
-      <p>© {year} Medisol. Tutti i diritti riservati.</p>
+      <p>© {year} Medisol S.r.l. Tutti i diritti riservati.</p>
       <p>P. IVA 00604400606</p>
       <a href="#top">Torna su <span aria-hidden="true">↑</span></a>
     </div>
@@ -46,7 +47,7 @@ const contactHref = `${sectionPrefix}#contatti`;
 <style>
   .site-footer {
     padding-block: 70px 24px;
-    color: #b6c8d7;
+    color: #c2d4e2;
     background: var(--blue-deep);
   }
 
@@ -54,13 +55,12 @@ const contactHref = `${sectionPrefix}#contatti`;
     display: grid;
     grid-template-columns: 1.5fr 0.8fr 1fr;
     gap: 48px;
-    padding-bottom: 56px;
+    padding-bottom: 52px;
   }
 
   .footer-logo {
     display: inline-flex;
     padding: 13px 18px;
-    border-radius: 0;
     background: var(--white);
   }
 
@@ -70,20 +70,26 @@ const contactHref = `${sectionPrefix}#contatti`;
   }
 
   .footer-brand p {
-    margin: 24px 0 0;
+    margin: 22px 0 0;
+    font-size: 0.84rem;
+    line-height: 1.75;
+  }
+
+  .footer-brand .footer-address {
+    margin-top: 12px;
+    color: #a6bfd3;
     font-size: 0.78rem;
-    line-height: 1.8;
   }
 
   .footer-column {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: 6px;
   }
 
-  .footer-column h2 {
-    margin-bottom: 12px;
+  .footer-heading {
+    margin: 0 0 12px;
     color: var(--white);
     font-size: 0.75rem;
     font-weight: 800;
@@ -92,7 +98,8 @@ const contactHref = `${sectionPrefix}#contatti`;
   }
 
   .footer-column a {
-    font-size: 0.75rem;
+    padding-block: 5px;
+    font-size: 0.82rem;
     transition: color 180ms ease;
   }
 
@@ -100,59 +107,11 @@ const contactHref = `${sectionPrefix}#contatti`;
     color: var(--yellow);
   }
 
-  .footer-column .footer-email {
-    margin-bottom: 5px;
+  .footer-column .footer-email,
+  .footer-column .footer-phone {
     color: var(--white);
-    font-size: 0.9rem;
+    font-size: 0.94rem;
     font-weight: 700;
-  }
-
-  .campaign-link {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    gap: 13px;
-    align-items: center;
-    align-self: start;
-    padding: 20px;
-    border: 1px solid rgb(255 255 255 / 15%);
-    border-radius: 0;
-    color: var(--white);
-    background: rgb(255 255 255 / 5%);
-    transition: border-color 180ms ease, background-color 180ms ease;
-  }
-
-  .campaign-link:hover {
-    border-color: rgb(243 245 27 / 50%);
-    background: rgb(255 255 255 / 8%);
-  }
-
-  .campaign-icon {
-    display: grid;
-    width: 42px;
-    height: 42px;
-    border-radius: 0;
-    color: var(--blue-deep);
-    background: var(--yellow);
-    place-items: center;
-  }
-
-  .campaign-icon svg {
-    width: 23px;
-    height: 23px;
-  }
-
-  .campaign-link > span:nth-child(2) {
-    font-size: 0.75rem;
-    line-height: 1.5;
-  }
-
-  .campaign-link strong {
-    font-size: 0.74rem;
-  }
-
-  .campaign-arrow {
-    width: 17px;
-    height: 17px;
   }
 
   .footer-bottom {
@@ -161,7 +120,7 @@ const contactHref = `${sectionPrefix}#contatti`;
     gap: 30px;
     padding-top: 24px;
     border-top: 1px solid rgb(255 255 255 / 12%);
-    font-size: 0.75rem;
+    font-size: 0.78rem;
   }
 
   .footer-bottom p {
@@ -173,6 +132,7 @@ const contactHref = `${sectionPrefix}#contatti`;
     align-items: center;
     gap: 8px;
     margin-left: auto;
+    padding-block: 6px;
     color: var(--white);
     font-weight: 700;
   }
@@ -186,11 +146,6 @@ const contactHref = `${sectionPrefix}#contatti`;
     .footer-main {
       grid-template-columns: 1.4fr 0.8fr 1fr;
     }
-
-    .campaign-link {
-      grid-column: 1 / -1;
-      max-width: 340px;
-    }
   }
 
   @media (max-width: 700px) {
@@ -200,12 +155,17 @@ const contactHref = `${sectionPrefix}#contatti`;
 
     .footer-main {
       grid-template-columns: 1fr 1fr;
-      gap: 40px 24px;
+      gap: 36px 24px;
     }
 
-    .footer-brand,
-    .campaign-link {
+    .footer-brand {
       grid-column: 1 / -1;
+    }
+
+    .footer-column a {
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
     }
 
     .footer-bottom {
@@ -215,7 +175,7 @@ const contactHref = `${sectionPrefix}#contatti`;
 
     .footer-bottom a {
       width: 100%;
-      margin-top: 14px;
+      margin-top: 10px;
       margin-left: 0;
     }
   }

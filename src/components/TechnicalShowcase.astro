@@ -114,7 +114,6 @@ const items = [
           <span class="image-index">0{index + 1} / 06</span>
         </div>
         <div class="panel-copy">
-          <span class="panel-kicker">Persiana in alluminio</span>
           <h3>{item.title}</h3>
           <p>{item.description}</p>
           {item.specs ? (
@@ -392,15 +391,18 @@ const items = [
     }
 
     .tab-list {
-      flex-direction: row;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      scrollbar-width: thin;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
     }
 
     .tab-button {
-      min-width: 210px;
-      flex: 0 0 auto;
+      padding: 14px 12px;
+      border-color: rgb(255 255 255 / 12%);
+    }
+
+    .tab-button svg {
+      display: none;
     }
 
     .technical-panel:not([hidden]) {
@@ -413,6 +415,16 @@ const items = [
   }
 
   @media (max-width: 700px) {
+    .tab-list {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .tab-button {
+      grid-template-columns: 24px 1fr;
+      min-height: 56px;
+      padding: 12px;
+    }
+
     .technical-panel:not([hidden]) {
       grid-template-columns: 1fr;
     }
