@@ -443,8 +443,7 @@ const audiences = [
     let current = 0;
     const show = (i) => {
       current = (i + slides.length) % slides.length;
-      const slideWidth = slides[0]?.getBoundingClientRect().width || 0;
-      track.style.transform = `translateX(-${current * slideWidth}px)`;
+      slides.forEach((s, idx) => s.classList.toggle('is-active', idx === current));
     };
     prevBtn?.addEventListener('click', () => show(current - 1));
     nextBtn?.addEventListener('click', () => show(current + 1));
@@ -1257,13 +1256,15 @@ const audiences = [
   }
 
   .emotion-track {
-    display: flex;
-    overflow: hidden;
-    transition: transform 400ms ease;
+    position: relative;
   }
 
   .emotion-card {
-    flex: 0 0 100%;
+    display: none;
+  }
+
+  .emotion-card.is-active {
+    display: block;
   }
 
   .emotion-card img {
