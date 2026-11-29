@@ -83,3 +83,30 @@ systemColorScheme.addEventListener('change', (event) => {
     applyTheme(event.matches ? 'dark' : 'light');
   }
 });
+
+// Scrollspy: highlight active nav link
+const navLinks = Array.from(document.querySelectorAll('.desktop-nav a'));
+const sectionMap = new Map();
+navLinks.forEach((link) => {
+  const hash = link.getAttribute('href')?.split('#')[1];
+  if (hash) {
+    const section = document.getElementById(hash);
+    if (section) sectionMap.set(section, link);
+  }
+});
+if (sectionMap.size && 'IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const link = sectionMap.get(entry.target);
+        if (!link) return;
+        if (entry.isIntersecting) {
+          navLinks.forEach((l) => l.classList.remove('is-active'));
+          link.classList.add('is-active');
+        }
+      });
+    },
+    { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
+  );
+  sectionMap.forEach((_, section) => observer.observe(section));
+}
