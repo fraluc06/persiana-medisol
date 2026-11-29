@@ -453,3 +453,11 @@ p, li {
   background: var(--yellow);
   transition: height 80ms linear;
 }
+
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
