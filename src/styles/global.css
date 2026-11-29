@@ -81,7 +81,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-body.menu-open {
+html.menu-open {
   overflow: hidden;
 }
 

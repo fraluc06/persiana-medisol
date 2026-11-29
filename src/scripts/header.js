@@ -4,6 +4,9 @@ const toggle = /** @type {HTMLButtonElement | null} */ (
 const menu = /** @type {HTMLElement | null} */ (
   document.querySelector('[data-mobile-menu]')
 );
+const closeBtn = /** @type {HTMLButtonElement | null} */ (
+  document.querySelector('[data-menu-close]')
+);
 
 if (toggle && menu) {
   const getFocusable = () =>
@@ -11,23 +14,33 @@ if (toggle && menu) {
       menu.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
     );
 
-  /** @param {boolean} open */
-  const setMenu = (open) => {
+  /** @param {boolean} open @param {{ restoreFocus?: boolean }} [opts] */
+  const setMenu = (open, { restoreFocus = false } = {}) => {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
     menu.setAttribute('aria-hidden', String(!open));
-    document.body.classList.toggle('menu-open', open);
+    document.documentElement.classList.toggle('menu-open', open);
     toggle.classList.toggle('is-open', open);
     menu.classList.toggle('is-open', open);
 
     if (open) {
-      const firstLink = getFocusable()[0];
-      if (firstLink instanceof HTMLElement) firstLink.focus();
+      menu.scrollTop = 0;
+      const target = closeBtn ?? getFocusable()[0];
+      if (target instanceof HTMLElement) {
+        target.focus({ preventScroll: true });
+      }
+    } else if (restoreFocus) {
+      toggle.focus({ preventScroll: true });
     }
   };
 
   toggle.addEventListener('click', () => {
-    setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    setMenu(!isOpen, { restoreFocus: isOpen });
+  });
+
+  closeBtn?.addEventListener('click', () => {
+    setMenu(false, { restoreFocus: true });
   });
 
   menu.querySelectorAll('a').forEach((link) => {
@@ -39,13 +52,12 @@ if (toggle && menu) {
     if (!isOpen) return;
 
     if (event.key === 'Escape') {
-      setMenu(false);
-      toggle.focus();
+      setMenu(false, { restoreFocus: true });
       return;
     }
 
     if (event.key === 'Tab') {
-      const focusables = [toggle, ...getFocusable()].filter((el) => el instanceof HTMLElement);
+      const focusables = getFocusable().filter((el) => el instanceof HTMLElement);
       if (!focusables.length) return;
       const first = focusables[0];
       const last = focusables[focusables.length - 1];
@@ -60,7 +72,9 @@ if (toggle && menu) {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 960) setMenu(false);
+    if (window.innerWidth > 960 && toggle.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+    }
   });
 }
 
