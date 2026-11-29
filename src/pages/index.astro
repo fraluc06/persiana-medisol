@@ -443,7 +443,8 @@ const audiences = [
     let current = 0;
     const show = (i) => {
       current = (i + slides.length) % slides.length;
-      track.style.transform = `translateX(-${current * 100}%)`;
+      const slideWidth = slides[0]?.getBoundingClientRect().width || 0;
+      track.style.transform = `translateX(-${current * slideWidth}px)`;
     };
     prevBtn?.addEventListener('click', () => show(current - 1));
     nextBtn?.addEventListener('click', () => show(current + 1));
