@@ -4,18 +4,6 @@
     "app": {
       "root": ".",
       "framework": "astro"
-    },
-    "v1": {
-      "root": "backup/v1",
-      "framework": "astro"
     }
-  },
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": {
-        "service": "app"
-      }
-    }
-  ]
+  }
 }
