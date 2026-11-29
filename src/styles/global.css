@@ -25,11 +25,11 @@
   --nav-muted: #3b5060;
   --logo-bg: transparent;
   --logo-padding: 0;
-  --radius-sm: 14px;
-  --radius-md: 24px;
-  --radius-lg: 36px;
-  --shadow-sm: 0 10px 35px rgb(6 46 80 / 8%);
-  --shadow-lg: 0 28px 80px rgb(6 46 80 / 16%);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --shadow-sm: none;
+  --shadow-lg: none;
   --container: 1240px;
   --font: 'Manrope Variable', 'Avenir Next', 'Segoe UI', sans-serif;
 }
@@ -54,8 +54,8 @@
   --nav-muted: #b4c4d0;
   --logo-bg: #ffffff;
   --logo-padding: 7px 11px;
-  --shadow-sm: 0 10px 35px rgb(0 0 0 / 22%);
-  --shadow-lg: 0 28px 80px rgb(0 0 0 / 35%);
+  --shadow-sm: none;
+  --shadow-lg: none;
 }
 
 *,
@@ -214,9 +214,9 @@ select:focus-visible {
 .eyebrow::before {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: 0;
   background: var(--yellow);
-  box-shadow: 0 0 0 5px rgb(243 245 27 / 18%);
+  box-shadow: none;
   content: '';
 }
 
@@ -228,7 +228,7 @@ select:focus-visible {
   gap: 12px;
   padding: 14px 24px;
   border: 1px solid transparent;
-  border-radius: 999px;
+  border-radius: 0;
   cursor: pointer;
   font-size: 0.91rem;
   font-weight: 750;
@@ -253,18 +253,18 @@ select:focus-visible {
 .button--primary {
   color: var(--white);
   background: var(--blue-brand);
-  box-shadow: 0 12px 30px rgb(7 93 168 / 22%);
+  box-shadow: none;
 }
 
 .button--primary:hover {
   background: var(--blue-dark);
-  box-shadow: 0 16px 34px rgb(7 93 168 / 30%);
+  box-shadow: none;
 }
 
 .button--yellow {
   color: var(--blue-deep);
   background: var(--yellow);
-  box-shadow: 0 12px 30px rgb(243 245 27 / 16%);
+  box-shadow: none;
 }
 
 .button--yellow:hover {
@@ -291,7 +291,7 @@ select:focus-visible {
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
+  border-radius: 0;
   color: var(--blue);
   background: var(--blue-soft);
 }
@@ -307,7 +307,7 @@ select:focus-visible {
   top: 12px;
   left: 12px;
   padding: 10px 16px;
-  border-radius: 10px;
+  border-radius: 0;
   color: var(--white);
   background: var(--blue-deep);
   transform: translateY(-160%);
@@ -353,10 +353,10 @@ select:focus-visible {
   height: 48px;
   padding: 0;
   border: 1px solid rgb(255 255 255 / 25%);
-  border-radius: 50%;
+  border-radius: 0;
   color: var(--white);
   background: var(--blue-deep);
-  box-shadow: var(--shadow-sm);
+  box-shadow: none;
   cursor: pointer;
   opacity: 0;
   place-items: center;

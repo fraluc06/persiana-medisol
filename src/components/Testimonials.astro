@@ -92,7 +92,7 @@ const reviews = [
     flex-direction: column;
     padding: clamp(26px, 3vw, 36px);
     border: 1px solid var(--line);
-    border-radius: 22px;
+    border-radius: 0;
     background: var(--card);
     scroll-snap-align: start;
     transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
@@ -100,7 +100,7 @@ const reviews = [
 
   .testimonial-card:hover {
     border-color: #c3d6e5;
-    box-shadow: var(--shadow-sm);
+    box-shadow: none;
     transform: translateY(-4px);
   }
 
@@ -126,7 +126,7 @@ const reviews = [
     display: grid;
     width: 34px;
     height: 34px;
-    border-radius: 50%;
+    border-radius: 0;
     color: var(--blue-deep);
     background: var(--yellow);
     font-size: 0.62rem;
@@ -161,7 +161,7 @@ const reviews = [
     width: 40px;
     height: 40px;
     flex: 0 0 auto;
-    border-radius: 50%;
+    border-radius: 0;
     color: var(--blue);
     background: var(--blue-soft);
     font-size: 0.84rem;
@@ -232,7 +232,7 @@ const reviews = [
     height: 46px;
     padding: 0;
     border: 1px solid var(--line);
-    border-radius: 50%;
+    border-radius: 0;
     color: var(--blue-ink);
     background: var(--card);
     cursor: pointer;
