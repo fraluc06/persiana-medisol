@@ -337,11 +337,7 @@ const audiences = [
           </a>
         </div>
 
-        <div class="contact-form-card" data-reveal="right">
-          <span class="form-kicker">Richiedi informazioni</span>
-          <h2>Parliamo del tuo progetto.</h2>
-          <p>Scrivici direttamente a <a href="mailto:info@medisol.it">info@medisol.it</a>: ti risponderemo per ascoltare le tue esigenze.</p>
-        </div>
+
       </div>
     </section>
   </main>
@@ -1204,9 +1200,12 @@ const audiences = [
   .contact-grid {
     position: relative;
     display: grid;
-    grid-template-columns: 0.86fr 1.14fr;
+    grid-template-columns: 1fr;
     gap: clamp(50px, 7vw, 94px);
     align-items: center;
+    text-align: center;
+    max-width: 900px;
+    margin-inline: auto;
   }
 
   .contact-copy .eyebrow {
