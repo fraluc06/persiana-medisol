@@ -6,10 +6,10 @@ const sectionPrefix = Astro.url.pathname === '/' ? '' : '/';
 const contactHref = `${sectionPrefix}#contatti`;
 
 const links = [
+  { href: `${sectionPrefix}#contesti`, label: 'Contesti' },
   { href: `${sectionPrefix}#persiana`, label: 'La persiana' },
   { href: `${sectionPrefix}#processo`, label: 'Il processo' },
   { href: `${sectionPrefix}#rivenditori`, label: 'Rete produttori' },
-  { href: `${sectionPrefix}#azienda`, label: 'Azienda' },
   { href: `${sectionPrefix}#contatti`, label: 'Contatti' },
 ];
 ---
@@ -69,7 +69,8 @@ const links = [
     {links.map((link, index) => (
       <a href={link.href}><span>0{index + 1}</span>{link.label}</a>
     ))}
-    <a class="mobile-partner" href={contactHref}>Diventa partner <span aria-hidden="true">↗</span></a>
+    <a class="mobile-partner" href={`${sectionPrefix}#rivenditori`}>Trova un produttore <span aria-hidden="true">↗</span></a>
+    <a class="mobile-partner mobile-partner--secondary" href={contactHref}>Diventa partner <span aria-hidden="true">↗</span></a>
     <div class="mobile-contact">
       <span>Vuoi parlare con noi?</span>
       <a href="mailto:info@medisol.it">info@medisol.it</a>
@@ -376,13 +377,20 @@ const links = [
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 32px;
-      padding: 17px 22px;
+      margin-top: 28px;
+      padding: 16px 20px;
       border-radius: 0;
       color: var(--blue-deep);
       background: var(--yellow);
       font-size: 0.9rem;
       font-weight: 800;
+    }
+
+    .mobile-partner--secondary {
+      margin-top: 10px;
+      border: 1px solid rgb(255 255 255 / 26%);
+      color: var(--white);
+      background: transparent;
     }
 
     .mobile-partner > span {
