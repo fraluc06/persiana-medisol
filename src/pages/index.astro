@@ -74,11 +74,7 @@ const audiences = [
           <p class="hero-partner">Sei un serramentista? <a href="#contatti">Scopri come diventare produttore autorizzato</a></p>
         </div>
 
-        <div class="hero-visual" data-reveal="right">
-          <div class="hero-frame" aria-hidden="true"></div>
-
         </div>
-      </div>
     </section>
 
     <section class="section emotion-section" id="emozioni">
@@ -451,9 +447,12 @@ const audiences = [
 
   .hero-grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    grid-template-columns: 1fr;
     gap: clamp(44px, 5vw, 76px);
     align-items: center;
+    max-width: 900px;
+    margin-inline: auto;
+    text-align: center;
   }
 
   .hero-copy {
