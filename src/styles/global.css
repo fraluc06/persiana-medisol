@@ -421,11 +421,22 @@ p, li {
 .scroll-rail {
   position: fixed;
   top: 0;
-  left: 0;
+  right: 0;
   z-index: 60;
   width: 6px;
   height: 100vh;
   background: var(--blue-deep);
+}
+
+.scroll-rail__thumb {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 24px;
+  background: var(--blue-brand);
+  border: 1px solid var(--yellow);
+  top: 0;
+  z-index: 2;
 }
 
 .scroll-rail__fill {
