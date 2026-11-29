@@ -67,6 +67,7 @@ const structuredData = {
   </head>
   <body>
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+    <div class="scroll-rail" aria-hidden="true"><span class="scroll-rail__fill"></span></div>
     <slot />
 
     <script>
@@ -89,6 +90,19 @@ const structuredData = {
         );
 
         revealItems.forEach((item) => revealObserver.observe(item));
+      }
+
+      const scrollRailFill = document.querySelector('.scroll-rail__fill');
+      if (scrollRailFill) {
+        const updateScrollRail = () => {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+          scrollRailFill.style.height = progress + '%';
+        };
+        window.addEventListener('scroll', updateScrollRail, { passive: true });
+        window.addEventListener('resize', updateScrollRail);
+        updateScrollRail();
       }
 
       const backToTop = document.querySelector('[data-back-to-top]');
