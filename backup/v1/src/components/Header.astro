@@ -1,0 +1,385 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/medisol-logo.png';
+
+const sectionPrefix = Astro.url.pathname === '/' ? '' : '/';
+const contactHref = `${sectionPrefix}#contatti`;
+
+const links = [
+  { href: `${sectionPrefix}#persiana`, label: 'La persiana' },
+  { href: `${sectionPrefix}#processo`, label: 'Il processo' },
+  { href: `${sectionPrefix}#rivenditori`, label: 'Rete produttori' },
+  { href: `${sectionPrefix}#recensioni`, label: 'Dicono di noi' },
+  { href: `${sectionPrefix}#azienda`, label: 'Azienda' },
+  { href: `${sectionPrefix}#contatti`, label: 'Contatti' },
+];
+---
+
+<header class="site-header" data-header>
+  <div class="header-inner container">
+    <a class="brand" href={`${sectionPrefix}#top`} aria-label="Persiana Medisol, torna all'inizio">
+      <Image src={logo} alt="Persiana Medisol" width={188} height={40} loading="eager" />
+    </a>
+
+    <nav class="desktop-nav" aria-label="Navigazione principale">
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+
+    <div class="header-actions">
+      <button
+        class="theme-toggle"
+        type="button"
+        aria-pressed="false"
+        aria-label="Attiva modalità scura"
+        title="Attiva modalità scura"
+        data-theme-toggle
+      >
+        <span class="theme-icon theme-icon--moon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M20 15.4A8.5 8.5 0 0 1 8.6 4 8.5 8.5 0 1 0 20 15.4Z" stroke-linejoin="round" />
+          </svg>
+        </span>
+        <span class="theme-icon theme-icon--sun" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <circle cx="12" cy="12" r="3.5" />
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke-linecap="round" />
+          </svg>
+        </span>
+      </button>
+
+      <a class="header-cta" href={contactHref}>
+        Diventa partner
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Apri il menu" data-menu-toggle>
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" data-mobile-menu>
+  <nav class="mobile-nav container" aria-label="Navigazione mobile">
+    <span class="mobile-label">Esplora</span>
+    {links.map((link, index) => (
+      <a href={link.href}><span>0{index + 1}</span>{link.label}</a>
+    ))}
+    <a class="mobile-partner" href={contactHref}>Diventa partner <span aria-hidden="true">↗</span></a>
+    <div class="mobile-contact">
+      <span>Vuoi parlare con noi?</span>
+      <a href="mailto:info@medisol.it">info@medisol.it</a>
+    </div>
+  </nav>
+</div>
+
+<script>
+  import '../scripts/header.js';
+</script>
+
+<style>
+  .site-header {
+    position: absolute;
+    z-index: 100;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 94px;
+    border-bottom: 1px solid var(--line);
+    background: var(--header-bg);
+    backdrop-filter: blur(18px);
+    transition: background-color 240ms ease, border-color 240ms ease;
+  }
+
+  .header-inner {
+    display: flex;
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+  }
+
+  .brand {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    padding: var(--logo-padding);
+    border-radius: 11px;
+    background: var(--logo-bg);
+    transition: padding 240ms ease, background-color 240ms ease;
+  }
+
+  .header-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .theme-toggle {
+    display: grid;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--blue-ink);
+    background: var(--card);
+    cursor: pointer;
+    place-items: center;
+    transition: border-color 180ms ease, color 180ms ease, background-color 240ms ease, transform 180ms ease;
+  }
+
+  .theme-toggle:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    transform: rotate(12deg);
+  }
+
+  .theme-icon {
+    display: grid;
+    grid-area: 1 / 1;
+    place-items: center;
+  }
+
+  .theme-icon svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .theme-toggle .theme-icon--sun {
+    display: none;
+  }
+
+  .theme-toggle.is-dark .theme-icon--moon {
+    display: none;
+  }
+
+  .theme-toggle.is-dark .theme-icon--sun {
+    display: grid;
+  }
+
+  .brand img {
+    width: 188px;
+  }
+
+  .desktop-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(20px, 2.3vw, 36px);
+  }
+
+  .desktop-nav a {
+    position: relative;
+    padding-block: 12px;
+    color: var(--nav-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .desktop-nav a::after {
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+    left: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--blue);
+    content: '';
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 200ms ease;
+  }
+
+  .desktop-nav a:hover {
+    color: var(--blue);
+  }
+
+  .desktop-nav a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .header-cta {
+    display: inline-flex;
+    min-height: 46px;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 20px;
+    border-radius: 999px;
+    color: var(--white);
+    background: var(--blue-brand);
+    font-size: 0.79rem;
+    font-weight: 800;
+    transition: background-color 180ms ease, transform 180ms ease;
+  }
+
+  .header-cta:hover {
+    background: var(--blue-dark);
+    transform: translateY(-2px);
+  }
+
+  .header-cta svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .menu-toggle,
+  .mobile-menu {
+    display: none;
+  }
+
+  @media (max-width: 1100px) {
+    .desktop-nav {
+      gap: 18px;
+    }
+
+    .desktop-nav a {
+      font-size: 0.76rem;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .site-header {
+      position: absolute;
+      height: 80px;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+
+    .brand img {
+      width: 166px;
+      height: auto;
+    }
+
+    .desktop-nav,
+    .header-cta {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: flex;
+      width: 46px;
+      height: 46px;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--card);
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      width: 19px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--blue-ink);
+      transition: transform 200ms ease;
+    }
+
+    .menu-toggle.is-open span:first-child {
+      transform: translateY(4.5px) rotate(45deg);
+    }
+
+    .menu-toggle.is-open span:last-child {
+      transform: translateY(-4.5px) rotate(-45deg);
+    }
+
+    .mobile-menu {
+      position: fixed;
+      z-index: 90;
+      top: 80px;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      display: block;
+      overflow-y: auto;
+      visibility: hidden;
+      color: var(--white);
+      background: var(--blue-deep);
+      opacity: 0;
+      transform: translateY(-12px);
+      transition: opacity 220ms ease, transform 220ms ease, visibility 220ms;
+    }
+
+    .mobile-menu.is-open {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .mobile-nav {
+      display: flex;
+      min-height: 100%;
+      flex-direction: column;
+      padding-block: 44px 32px;
+    }
+
+    .mobile-label {
+      margin-bottom: 20px;
+      color: #a9c2d6;
+      font-size: 0.69rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .mobile-nav > a:not(.mobile-partner) {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      padding-block: 15px;
+      border-bottom: 1px solid rgb(255 255 255 / 12%);
+      color: var(--white);
+      font-size: clamp(1.65rem, 6vw, 2.35rem);
+      font-weight: 650;
+      letter-spacing: -0.04em;
+    }
+
+    .mobile-nav > a > span {
+      color: var(--yellow);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+
+    .mobile-partner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 32px;
+      padding: 17px 22px;
+      border-radius: 999px;
+      color: var(--blue-deep);
+      background: var(--yellow);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .mobile-partner > span {
+      color: inherit !important;
+      font-size: 1.3rem !important;
+    }
+
+    .mobile-contact {
+      display: flex;
+      flex-direction: column;
+      margin-top: auto;
+      padding-top: 40px;
+      color: #a9c2d6;
+      font-size: 0.76rem;
+    }
+
+    .mobile-contact a {
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 650;
+    }
+  }
+</style>
