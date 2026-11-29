@@ -25,6 +25,7 @@ const showcaseSlides = [
     alt: 'Persiana Medisol effetto legno su facciata mediterranea al sole estivo',
     title: 'Calore del legno, anima in alluminio',
     caption: 'Sotto il sole pieno dell’estate, la finitura tinto legno valorizza la pietra chiara senza temere raggi UV né manutenzione.',
+    specSummary: 'Tinto legno · Zero manutenzione',
     position: 'center center',
   },
   {
@@ -36,6 +37,7 @@ const showcaseSlides = [
     alt: 'Persiana Medisol effetto legno tra foglie d’autunno e luce calda',
     title: 'Stessa facciata, luce d’autunno',
     caption: 'Quando cambiano i colori del giardino e l’aria si rinfresca, il profilo Medisol resta impeccabile stagione dopo stagione.',
+    specSummary: 'Tinto legno · Stabilità cromatica',
     position: 'center center',
   },
   {
@@ -47,6 +49,7 @@ const showcaseSlides = [
     alt: 'Persiana Medisol chiusa su casa mediterranea sotto la pioggia battente',
     title: 'Scudo silenzioso sotto il temporale',
     caption: 'Lamelle su cava 25 mm e resistenza al vento in Classe 6: la pioggia scivola via lasciando la casa protetta e asciutta.',
+    specSummary: 'Cava 25 mm · Resistenza vento Classe 6',
     position: 'center center',
   },
   {
@@ -58,6 +61,7 @@ const showcaseSlides = [
     alt: 'Persiana Medisol illuminata di notte da faretti architettonici e lanterna',
     title: 'Eleganza architettonica anche di notte',
     caption: 'Alla luce calda dei faretti serali, il profilo scolpito disegna la facciata e custodisce il riposo con solidità.',
+    specSummary: 'Profilo estruso · Oscuramento e privacy',
     position: 'center center',
   },
   {
@@ -69,6 +73,7 @@ const showcaseSlides = [
     alt: 'Persiane Medisol verde scuro su facciata ocra in un borgo storico di giorno',
     title: 'Imposte verdi nella luce del borgo',
     caption: 'Su intonaci caldi e cornici in pietra, le persiane verde scuro si integrano nei centri storici rispettando la tradizione.',
+    specSummary: 'Centro storico · RAL opaco · Cava 25 mm',
     specs: [
       { label: 'Contesto', value: 'Centro storico' },
       { label: 'Luce', value: 'Diurna' },
@@ -86,6 +91,7 @@ const showcaseSlides = [
     alt: 'Persiane Medisol verde scuro illuminate di sera da una lanterna in ferro battuto',
     title: 'La stessa facciata, accesa dalla lanterna',
     caption: 'Al tramonto la luce del lampione esalta la profondità delle lamelle, trasformando la persiana in un dettaglio vivo della sera.',
+    specSummary: 'Centro storico · Alta privacy · Classe 6',
     specs: [
       { label: 'Contesto', value: 'Centro storico' },
       { label: 'Luce', value: 'Serale' },
@@ -103,6 +109,7 @@ const showcaseSlides = [
     alt: 'Facciata italiana elegante con balcone fiorito e persiane verde scuro Medisol',
     title: 'Simmetria e rigore per residenze di pregio',
     caption: 'Balconi in ferro battuto e cornici classiche trovano nell’alluminio verniciato QUALICOAT un alleato durevole e raffinato.',
+    specSummary: 'Residenze d’epoca · Verniciatura QUALICOAT',
     position: 'center 42%',
   },
   {
@@ -114,6 +121,7 @@ const showcaseSlides = [
     alt: 'Persiana Medisol effetto legno aperta su casale in pietra tra fiori e ulivi',
     title: 'Aperta sul verde, solida nel tempo',
     caption: 'Tra pietra naturale, ulivi e ortensie, la finitura tinto legno unisce il fascino rurale alla leggerezza dell’alluminio.',
+    specSummary: 'Casale in pietra · Effetto legno',
     position: 'center center',
   },
   {
@@ -125,6 +133,7 @@ const showcaseSlides = [
     alt: 'Persiana Medisol blu mediterraneo su intonaco bianco con bouganville',
     title: 'Blu mediterraneo, pronta alla salsedine',
     caption: 'Tra intonaco bianco e bouganville, la verniciatura con trattamento marino protegge il colore da sole intenso e aria di mare.',
+    specSummary: 'Clima costiero · Trattamento marino QUALICOAT',
     specs: [
       { label: 'Contesto', value: 'Casa al mare' },
       { label: 'Clima', value: 'Costiero' },
@@ -143,36 +152,28 @@ const locationGroups = [
 
 const audiences = [
   {
-    title: 'Professionisti del progetto',
-    subtitle: 'Architetti, interior designer e costruttori',
-    text: 'Profili versatili, telai su misura e finiture RAL o tinto legno per integrazioni architettoniche coerenti.',
-    cta: 'Esplora la scheda tecnica',
-    href: '#persiana',
-    icon: 'compass',
-  },
-  {
-    title: 'Installatori e serramentisti',
-    subtitle: 'Produttori partner e imprese edili',
-    text: 'Profilati certificati, compatibilità con gli accessori più diffusi e supporto tecnico-commerciale dedicato.',
-    cta: 'Diventa produttore autorizzato',
-    href: '#contatti',
-    icon: 'tool',
-  },
-  {
     title: 'Nuove costruzioni e ristrutturazioni',
-    subtitle: 'Chi rinnova la propria casa',
-    text: 'Resistenza al vento in Classe 6, durata senza manutenzione e posa affidata a serramentisti qualificati.',
+    subtitle: 'Privati e proprietari di casa',
+    text: 'Resistenza al vento in Classe 6, durata senza manutenzione e installazione affidata a un produttore autorizzato Medisol vicino a te.',
     cta: 'Trova un produttore vicino',
     href: '#rivenditori',
     icon: 'home',
   },
   {
-    title: 'Chi ama il design',
-    subtitle: 'Appassionati di architettura',
-    text: 'Linee essenziali e colori studiati per dialogare con pietra, intonaco e facciate contemporanee.',
-    cta: 'Guarda i contesti abitativi',
-    href: '#contesti',
-    icon: 'sparkle',
+    title: 'Installatori e serramentisti',
+    subtitle: 'Produttori partner e imprese edili',
+    text: 'Profilati estrusi certificati CE e QUALICOAT, compatibilità con gli accessori più diffusi e supporto tecnico-commerciale dedicato.',
+    cta: 'Diventa produttore autorizzato',
+    href: '#contatti',
+    icon: 'tool',
+  },
+  {
+    title: 'Professionisti del progetto',
+    subtitle: 'Architetti, interior designer e costruttori',
+    text: 'Telai su misura, lamelle su cava 25 mm e verniciature RAL, tinto legno o marine per integrare ogni facciata con coerenza.',
+    cta: 'Richiedi supporto tecnico',
+    href: '#contatti',
+    icon: 'compass',
   },
 ];
 ---
@@ -201,11 +202,11 @@ const audiences = [
                 <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
-            <a class="button button--outline" href="#persiana">
-              Scopri la persiana
+            <a class="button button--outline" href="#contatti">
+              Diventa partner
             </a>
           </div>
-          <p class="hero-partner">Sei un serramentista? <a href="#contatti">Diventa produttore autorizzato Medisol</a></p>
+          <p class="hero-partner">Vuoi vedere telai e specifiche? <a href="#persiana">Esplora la scheda tecnica della persiana</a></p>
         </div>
 
         <div
@@ -226,13 +227,14 @@ const audiences = [
                 data-variant={slide.variant}
                 data-title={slide.title}
                 data-caption={slide.caption}
+                data-spec={slide.specSummary}
               >
                 <div class="showcase-media">
                   <Image
                     src={slide.image}
                     alt={slide.alt}
                     widths={slide.orientation === 'portrait' ? [480, 720, 1024] : [640, 960, 1280, 1536]}
-                    sizes={slide.orientation === 'portrait' ? '(max-width: 700px) 56vw, 400px' : '(max-width: 1024px) 94vw, 760px'}
+                    sizes={slide.orientation === 'portrait' ? '(max-width: 700px) 92vw, 400px' : '(max-width: 1024px) 94vw, 760px'}
                     format="webp"
                     quality={88}
                     loading={index < 2 ? 'eager' : 'lazy'}
@@ -241,8 +243,8 @@ const audiences = [
                   />
                 </div>
                 {slide.orientation === 'portrait' && slide.specs && (
-                  <div class="showcase-plate" aria-hidden="true">
-                    <span class="plate-tag"><i></i>{slide.group} · {slide.variant}</span>
+                  <div class="showcase-plate">
+                    <span class="plate-tag"><i aria-hidden="true"></i>{slide.group} · {slide.variant}</span>
                     <dl class="plate-specs">
                       {slide.specs.map((spec) => (
                         <div>
@@ -277,6 +279,7 @@ const audiences = [
               <span class="showcase-badge" data-active-badge>{showcaseSlides[0].group} · {showcaseSlides[0].variant}</span>
               <strong data-active-title>{showcaseSlides[0].title}</strong>
               <p data-active-caption>{showcaseSlides[0].caption}</p>
+              <span class="showcase-mobile-spec" data-active-spec>{showcaseSlides[0].specSummary}</span>
             </div>
             <div class="showcase-status">
               <span class="showcase-counter" data-counter>01 / 0{showcaseSlides.length}</span>
@@ -309,6 +312,7 @@ const audiences = [
                       type="button"
                       class={`control-chip${idx === 0 ? ' is-active' : ''}`}
                       aria-current={idx === 0 ? 'true' : 'false'}
+                      aria-label={`${showcaseSlides[idx].group}: ${showcaseSlides[idx].variant}`}
                       data-goto={idx}
                     >
                       {showcaseSlides[idx].variant}
@@ -411,7 +415,7 @@ const audiences = [
           <div class="section-heading">
             <h2>L’alluminio che trasforma l’idea in progetto.</h2>
           </div>
-          <p>Soluzioni pensate per chi progetta, costruisce, installa e abita lo spazio.</p>
+          <p>Soluzioni pensate per chi abita, installa e progetta lo spazio.</p>
         </div>
 
         <div class="audience-grid">
@@ -432,11 +436,6 @@ const audiences = [
                   {audience.icon === 'home' && (
                     <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
                       <path d="m3 13 11-10 11 10M6 11v14h16V11M11 25v-8h6v8" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  )}
-                  {audience.icon === 'sparkle' && (
-                    <svg aria-hidden="true" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.5">
-                      <path d="M14 2c0 7-5 12-12 12 7 0 12 5 12 12 0-7 5-12 12-12-7 0-12-5-12-12Z" stroke-linejoin="round" />
                     </svg>
                   )}
                 </span>
@@ -463,18 +462,18 @@ const audiences = [
       <div class="container contact-shell">
         <div class="contact-header" data-reveal>
           <h2 id="contact-title">Il tuo prossimo progetto inizia da qui.</h2>
-          <p>Medisol progetta i profili e opera attraverso una rete di produttori autorizzati in Italia. Scegli il percorso giusto per te o contattaci direttamente.</p>
+          <p>Privati, serramentisti e progettisti: Medisol progetta i profili a Sora e collabora con produttori autorizzati in tutta Italia. Scrivici o chiamaci direttamente.</p>
         </div>
 
         <div class="contact-paths" data-reveal>
           <div class="contact-path">
-            <h3>Per la tua casa — trova il serramentista Medisol</h3>
-            <p>Scrivici il tuo comune e il tipo di intervento: ti indirizziamo al produttore autorizzato più vicino per rilievo misure e preventivo.</p>
+            <h3>Per la tua casa e i progetti</h3>
+            <p>Scrivici comune, provincia e tipo di intervento (o progetto architettonico): ti mettiamo in contatto con il produttore autorizzato Medisol più vicino.</p>
             <a
-              class="button button--primary contact-path-cta"
-              href="mailto:info@medisol.it?subject=Richiesta%20informazioni%20Persiana%20Medisol%20-%20Privato&body=Buongiorno%20Medisol%2C%0A%0AComune%20e%20provincia%3A%20%0ATipo%20di%20intervento%20(nuova%20costruzione%20%2F%20ristrutturazione)%3A%20%0ADettagli%3A%20"
+              class="button button--light contact-path-cta"
+              href="mailto:info@medisol.it?subject=Richiesta%20informazioni%20Persiana%20Medisol&body=Buongiorno%20Medisol%2C%0A%0AComune%20e%20provincia%3A%20%0AProfilo%20(privato%20%2F%20architetto%20%2F%20impresa)%3A%20%0ATipo%20di%20intervento%3A%20%0ADettagli%3A%20"
             >
-              Scrivici per la tua casa
+              Scrivici per informazioni
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -482,19 +481,23 @@ const audiences = [
           </div>
 
           <div class="contact-path contact-path--partner">
-            <h3>Per serramentisti — diventa produttore autorizzato</h3>
-            <p>Profilati certificati CE e QUALICOAT, compatibilità con gli accessori più diffusi e supporto tecnico-commerciale. Indicaci azienda e provincia.</p>
+            <h3>Per serramentisti — diventa partner</h3>
+            <p>Indicaci azienda e provincia: verifichiamo la copertura di zona e condividiamo catalogo profili certificati CE/QUALICOAT, accessori compatibili e condizioni di fornitura.</p>
             <a
               class="button button--yellow contact-path-cta"
               href="mailto:info@medisol.it?subject=Candidatura%20Produttore%20Autorizzato%20Medisol&body=Buongiorno%20Medisol%2C%0A%0AAzienda%3A%20%0AProvincia%3A%20%0AReferente%20e%20telefono%3A%20%0AMessaggio%3A%20"
             >
-              Candidati come partner
+              Candidati come produttore
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
           </div>
         </div>
+
+        <p class="contact-reassurance" data-reveal>
+          I pulsanti aprono il tuo programma di posta. Usi Gmail o webmail? Copia <strong>info@medisol.it</strong> qui sotto oppure chiamaci. Nessun modulo online, nessuna profilazione (<a href="/privacy-policy/">informativa privacy</a>).
+        </p>
 
         <div class="contact-direct-bar" data-reveal>
           <div class="contact-direct-item">
@@ -538,6 +541,7 @@ const audiences = [
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const counters = document.querySelectorAll('[data-countup]');
 
+    // Subtle upward count from 30 -> 45 so the number never flashes down to 0+
     const runCount = (el) => {
       const target = Number(el.dataset.countup);
       const suffix = el.querySelector('span')?.outerHTML ?? '<span>+</span>';
@@ -545,12 +549,13 @@ const audiences = [
         el.innerHTML = `${target}${suffix}`;
         return;
       }
-      const duration = 1300;
+      const startValue = Math.max(target - 15, 0);
+      const duration = 800;
       const start = performance.now();
       const tick = (now) => {
         const progress = Math.min((now - start) / duration, 1);
         const eased = 1 - Math.pow(1 - progress, 3);
-        const value = Math.round(target * eased);
+        const value = Math.round(startValue + (target - startValue) * eased);
         el.innerHTML = `${value}${suffix}`;
         if (progress < 1) requestAnimationFrame(tick);
       };
@@ -589,6 +594,7 @@ const audiences = [
       const badgeEl = showcase.querySelector('[data-active-badge]');
       const titleEl = showcase.querySelector('[data-active-title]');
       const captionEl = showcase.querySelector('[data-active-caption]');
+      const specEl = showcase.querySelector('[data-active-spec]');
       const counterEl = showcase.querySelector('[data-counter]');
 
       const INTERVAL = 3000;
@@ -651,6 +657,7 @@ const audiences = [
         if (badgeEl) badgeEl.textContent = `${activeSlide.dataset.group} · ${activeSlide.dataset.variant}`;
         if (titleEl) titleEl.textContent = activeSlide.dataset.title ?? '';
         if (captionEl) captionEl.textContent = activeSlide.dataset.caption ?? '';
+        if (specEl) specEl.textContent = activeSlide.dataset.spec ?? '';
         if (counterEl) counterEl.textContent = `${formatNum(current + 1)} / ${formatNum(slides.length)}`;
 
         if (restart) {
@@ -758,7 +765,7 @@ const audiences = [
       goTo(0, { restart: true, announce: false });
     }
 
-    // One-click copy email with reliable fallback
+    // One-click copy email with synchronized feedback & fallback
     const copyBtn = document.querySelector('[data-copy-email]');
     const copyLabel = document.querySelector('[data-copy-label]');
     const copyFeedback = document.querySelector('[data-copy-feedback]');
@@ -799,7 +806,8 @@ const audiences = [
         if (copyTimeout) window.clearTimeout(copyTimeout);
         copyTimeout = window.setTimeout(() => {
           if (copyLabel) copyLabel.textContent = 'Copia email';
-        }, 2800);
+          if (copyFeedback && copied) copyFeedback.textContent = '';
+        }, 3600);
       });
     }
   </script>
@@ -935,7 +943,7 @@ const audiences = [
     display: block;
   }
 
-  /* Portrait slides use a crisp architectural spec plate so 2:3 photos show 100% uncropped with zero duplicate copy */
+  /* Portrait slides use a crisp architectural spec plate on desktop so 2:3 photos show 100% uncropped */
   .showcase-slide--portrait {
     display: grid;
     grid-template-columns: 48% 52%;
@@ -1114,6 +1122,10 @@ const audiences = [
     line-height: 1.55;
   }
 
+  .showcase-mobile-spec {
+    display: none;
+  }
+
   .showcase-status {
     display: flex;
     flex: 0 0 auto;
@@ -1132,8 +1144,8 @@ const audiences = [
 
   .showcase-pause {
     display: grid;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border: 1px solid var(--line);
     color: var(--blue-ink);
@@ -1192,12 +1204,12 @@ const audiences = [
   .control-buttons {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 6px;
   }
 
   .control-chip {
-    min-height: 36px;
-    padding: 6px 11px;
+    min-height: 38px;
+    padding: 6px 12px;
     border: 1px solid var(--line);
     color: var(--blue-ink);
     background: var(--card);
@@ -1423,7 +1435,7 @@ const audiences = [
     white-space: nowrap;
   }
 
-  /* Audience */
+  /* Audience — 3 Real PRODUCT.md Profiles */
   .audience-section {
     background: var(--card);
   }
@@ -1451,16 +1463,16 @@ const audiences = [
 
   .audience-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     border-top: 1px solid var(--line);
     border-left: 1px solid var(--line);
   }
 
   .audience-card {
     display: flex;
-    min-height: 340px;
+    min-height: 320px;
     flex-direction: column;
-    padding: 30px;
+    padding: clamp(28px, 3vw, 38px);
     border-right: 1px solid var(--line);
     border-bottom: 1px solid var(--line);
     background: var(--card);
@@ -1482,7 +1494,7 @@ const audiences = [
     place-items: center;
   }
 
-  .audience-card:nth-child(3) .audience-icon {
+  .audience-card:nth-child(2) .audience-icon {
     color: var(--blue-ink);
     background: var(--yellow-soft);
   }
@@ -1500,16 +1512,15 @@ const audiences = [
   }
 
   .audience-card h3 {
-    min-height: 50px;
     margin-bottom: 8px;
-    font-size: 1.18rem;
-    line-height: 1.3;
+    font-size: 1.24rem;
+    line-height: 1.25;
   }
 
   .audience-role {
     margin: 0 0 14px;
     color: var(--blue);
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     font-weight: 700;
     line-height: 1.45;
   }
@@ -1517,8 +1528,8 @@ const audiences = [
   .audience-text {
     margin: 0 0 24px;
     color: var(--muted);
-    font-size: 0.86rem;
-    line-height: 1.7;
+    font-size: 0.88rem;
+    line-height: 1.72;
   }
 
   .audience-link {
@@ -1526,9 +1537,9 @@ const audiences = [
     align-items: center;
     gap: 8px;
     margin-top: auto;
-    padding-block: 6px;
+    padding-block: 8px;
     color: var(--blue-ink);
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     font-weight: 750;
     transition: color 180ms ease, gap 180ms ease;
   }
@@ -1556,7 +1567,7 @@ const audiences = [
   }
 
   .contact-header {
-    max-width: 740px;
+    max-width: 760px;
     margin-bottom: clamp(36px, 4.5vw, 52px);
   }
 
@@ -1568,7 +1579,7 @@ const audiences = [
 
   .contact-header p {
     margin: 0;
-    color: #d0e2ef;
+    color: #d7e6f2;
     font-size: 1rem;
     line-height: 1.7;
   }
@@ -1577,20 +1588,20 @@ const audiences = [
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
-    margin-bottom: 24px;
+    margin-bottom: 18px;
   }
 
   .contact-path {
     display: flex;
     flex-direction: column;
     padding: clamp(26px, 3.2vw, 38px);
-    border: 1px solid rgb(255 255 255 / 20%);
-    background: rgb(6 46 80 / 48%);
+    border: 1px solid rgb(255 255 255 / 22%);
+    background: rgb(6 46 80 / 56%);
   }
 
   .contact-path--partner {
-    border-color: rgb(243 245 27 / 42%);
-    background: rgb(6 46 80 / 74%);
+    border-color: rgb(243 245 27 / 48%);
+    background: rgb(6 46 80 / 78%);
   }
 
   .contact-path h3 {
@@ -1602,7 +1613,7 @@ const audiences = [
 
   .contact-path p {
     margin: 0 0 28px;
-    color: #cde0ee;
+    color: #d0e2ef;
     font-size: 0.92rem;
     line-height: 1.7;
   }
@@ -1612,11 +1623,28 @@ const audiences = [
     margin-top: auto;
   }
 
+  .contact-reassurance {
+    margin: 0 0 22px;
+    color: #cde0ef;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .contact-reassurance strong {
+    color: var(--white);
+  }
+
+  .contact-reassurance a {
+    color: var(--yellow);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
   .contact-direct-bar {
     display: grid;
     grid-template-columns: 1.35fr 0.85fr 1fr;
-    border: 1px solid rgb(255 255 255 / 20%);
-    background: rgb(6 46 80 / 62%);
+    border: 1px solid rgb(255 255 255 / 22%);
+    background: rgb(6 46 80 / 68%);
   }
 
   .contact-direct-item {
@@ -1632,7 +1660,7 @@ const audiences = [
 
   .direct-label {
     margin-bottom: 6px;
-    color: #b7d2e6;
+    color: #bdd6e8;
     font-size: 0.75rem;
     font-weight: 750;
     letter-spacing: 0.08em;
@@ -1667,11 +1695,11 @@ const audiences = [
 
   .copy-email-btn {
     display: inline-flex;
-    min-height: 36px;
+    min-height: 38px;
     align-items: center;
     gap: 7px;
     padding: 6px 12px;
-    border: 1px solid rgb(255 255 255 / 32%);
+    border: 1px solid rgb(255 255 255 / 34%);
     color: var(--white);
     background: rgb(255 255 255 / 10%);
     font-size: 0.78rem;
@@ -1721,17 +1749,12 @@ const audiences = [
     .proof-item .proof-word {
       font-size: 0.88rem;
     }
+  }
 
-    .audience-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .audience-card {
-      min-height: 290px;
-    }
-
-    .audience-card h3 {
-      min-height: 0;
+  @media (max-width: 1024px) {
+    .control-chip {
+      min-height: 44px;
+      padding: 8px 14px;
     }
   }
 
@@ -1783,6 +1806,14 @@ const audiences = [
       position: static;
     }
 
+    .audience-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .audience-card {
+      min-height: 0;
+    }
+
     .contact-paths {
       grid-template-columns: 1fr;
     }
@@ -1821,30 +1852,32 @@ const audiences = [
       aspect-ratio: 4 / 3;
     }
 
+    /* Below 700px: show portrait photo 100% uncropped on deep blue without narrow text clipping; specs move into .showcase-meta */
     .showcase-slide--portrait {
-      grid-template-columns: 52% 48%;
+      grid-template-columns: 1fr;
+    }
+
+    .showcase-slide--portrait .showcase-media {
+      border-right: 0;
+      background: var(--blue-deep);
+    }
+
+    .showcase-slide--portrait img {
+      object-fit: contain;
     }
 
     .showcase-plate {
-      padding: 14px 52px 14px 14px;
+      display: none;
     }
 
-    .plate-tag {
-      margin-bottom: 10px;
+    .showcase-mobile-spec {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 9px;
+      color: var(--blue);
+      background: var(--blue-soft);
       font-size: 0.75rem;
-      letter-spacing: 0.06em;
-    }
-
-    .plate-specs > div {
-      padding-block: 7px;
-    }
-
-    .plate-specs dt {
-      font-size: 0.75rem;
-    }
-
-    .plate-specs dd {
-      font-size: 0.8rem;
+      font-weight: 750;
     }
 
     .showcase-arrow {
@@ -1867,7 +1900,7 @@ const audiences = [
     }
 
     .showcase-caption {
-      min-height: 96px;
+      min-height: 112px;
     }
 
     .showcase-status {
@@ -1877,19 +1910,9 @@ const audiences = [
       border-top: 1px solid var(--line);
     }
 
-    .showcase-pause {
-      width: 44px;
-      height: 44px;
-    }
-
     .showcase-controls {
       padding: 12px 16px;
       gap: 10px 12px;
-    }
-
-    .control-chip {
-      min-height: 44px;
-      padding: 8px 14px;
     }
 
     .proof-item {
@@ -1943,12 +1966,7 @@ const audiences = [
       max-width: 500px;
     }
 
-    .audience-grid {
-      grid-template-columns: 1fr;
-    }
-
     .audience-card {
-      min-height: 0;
       padding: 26px;
     }
 

@@ -1,11 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import schedaTecnica from '../assets/scheda-tecnica.jpg';
-import solidita from '../assets/bianco-traffico.jpg';
 import lamelle from '../assets/lavorazioni-lamelle.jpg';
-import durabilita from '../assets/verde-muschio.jpg';
-import qualita from '../assets/persiana-dettaglio.jpg';
-import design from '../assets/design-finiture.webp';
+import solidita from '../assets/bianco-traffico.jpg';
+import finiture from '../assets/verde-muschio.jpg';
 
 const items = [
   {
@@ -13,57 +11,40 @@ const items = [
     shortTitle: 'Il sistema',
     image: schedaTecnica,
     imageAlt: 'Persiana Medisol con finitura tinto legno',
-    description: 'Un sistema completo e versatile, progettato per adattarsi a stili architettonici ed esigenze costruttive differenti.',
+    description: 'Un sistema completo di profili estrusi in alluminio, progettato per adattarsi a telai, stili architettonici ed esigenze di posa differenti.',
     tags: [],
     specs: [
       { label: 'Telai', value: 'Ad Elle, Ala Stretta, Larga, Liscio, Scorniciato, Arrotondato' },
       { label: 'Anta', value: 'Dritta o arrotondata con scorniciature' },
-      { label: 'Lamelle', value: 'Fisse o orientabili' },
+      { label: 'Lamelle', value: 'Fisse su cava 25 mm o orientabili' },
       { label: 'Accessori', value: 'Compatibili con i marchi commerciali più diffusi' },
-      { label: 'Profili', value: 'Design unico e ricercato' },
-      { label: 'Verniciatura', value: 'Trattamento marino, colori RAL lucidi o opachi, tinto legno e gotici' },
-      { label: 'Resistenza al vento', value: 'Classe 6 (massima per persiane)' },
+      { label: 'Verniciatura', value: 'Trattamento marino, RAL lucidi/opachi, tinto legno e gotici' },
+      { label: 'Resistenza vento', value: 'Classe 6 (massima per persiane)' },
     ],
   },
   {
-    title: 'Solidità strutturale',
-    shortTitle: 'La protezione',
-    image: solidita,
-    imageAlt: 'Persiana Medisol bianco traffico',
-    description: 'Le nostre persiane sono progettate per offrire una resistenza superiore agli agenti atmosferici, agli urti e all’usura del tempo. Ogni profilato è studiato per garantire robustezza e stabilità, anche nelle condizioni più difficili. La solidità non è solo un valore tecnico, ma una sensazione concreta di protezione per la tua casa.',
-    tags: ['Agenti atmosferici', 'Urti e usura', 'Stabilità'],
-  },
-  {
     title: 'Lavorazioni lamelle',
-    shortTitle: 'Il comfort',
+    shortTitle: 'Cava 25 mm',
     image: lamelle,
-    imageAlt: 'Persiana Medisol grigio antracite con lamelle fisse',
-    description: 'Le lamelle fisse Medisol, lavorando su cava 25 mm, hanno un’inclinazione maggiore rispetto alla gran parte dei prodotti in commercio con cava 36 mm. Questo migliora l’oscuramento e la privacy, contribuendo inoltre a ridurre gli schizzi di pioggia sui vetri dell’infisso interno.',
-    tags: ['Cava 25 mm (più oscuramento)', 'Più privacy', 'Meno schizzi di pioggia'],
+    imageAlt: 'Persiana Medisol con dettaglio lamelle inclinate su cava 25 mm',
+    description: 'Le lamelle fisse Medisol, lavorando su cava 25 mm, offrono un’inclinazione maggiore rispetto ai prodotti comuni con cava 36 mm: migliorano oscuramento e privacy e riducono gli schizzi di pioggia sui vetri interni.',
+    tags: ['Cava 25 mm vs 36 mm', 'Maggiore oscuramento e privacy', 'Meno schizzi di pioggia'],
   },
   {
-    title: 'Durabilità nel tempo',
-    shortTitle: 'Il valore',
-    image: durabilita,
-    imageAlt: 'Persiana Medisol verde muschio',
-    description: 'Investire nelle nostre persiane significa scegliere un prodotto che dura nel tempo senza perdere efficacia né bellezza. Materiali selezionati e trattamenti avanzati assicurano performance costanti, anno dopo anno. Una scelta solida oggi, un vantaggio che si conserva nel futuro.',
-    tags: ['Materiali selezionati', 'Trattamenti avanzati', 'Performance costanti'],
+    title: 'Solidità e durata',
+    shortTitle: 'Classe 6 · CE',
+    image: solidita,
+    imageAlt: 'Persiana Medisol bianco traffico sotto pioggia battente',
+    description: 'Profilati in alluminio ad alta rigidità testati in conformità CE fino alla Classe 6 di resistenza al vento. Proteggono da urti, intemperie e usura senza richiedere manutenzione periodica come il legno.',
+    tags: ['Resistenza al vento Classe 6', 'Conformità normativa CE', 'Zero manutenzione nel tempo'],
   },
   {
-    title: 'Qualità dei materiali',
-    shortTitle: 'La precisione',
-    image: qualita,
-    imageAlt: 'Persiana Medisol color rame',
-    description: 'Dalla selezione del materiale grezzo alla fase finale di assemblaggio, ogni dettaglio è curato con precisione. Utilizziamo solo profilati di alta gamma, frutto di tecnologie produttive avanzate e lavorati dai nostri serramentisti partner con la maestria che valorizza l’eccellenza dell’artigianalità italiana.',
-    tags: ['Profilati di alta gamma', 'Cura del dettaglio', 'Artigianalità italiana'],
-  },
-  {
-    title: 'Design e finiture',
-    shortTitle: 'Lo stile',
-    image: design,
-    imageAlt: 'Installatore che misura una persiana verde con nastro metrico',
-    description: 'La funzionalità non esclude l’eleganza. Le nostre persiane uniscono linee pulite e finiture raffinate, per adattarsi armoniosamente a ogni stile architettonico. Una scelta che non solo protegge, ma valorizza l’aspetto della casa, aumentandone il pregio estetico e il valore complessivo.',
-    tags: ['Linee pulite', 'Finiture raffinate', 'Stile architettonico'],
+    title: 'Finiture e colori',
+    shortTitle: 'QUALICOAT',
+    image: finiture,
+    imageAlt: 'Persiana Medisol in finitura verde muschio certificata QUALICOAT',
+    description: 'Verniciature certificate secondo lo standard europeo QUALICOAT, disponibili con trattamento marino per zone costiere, tinte RAL lucide o opache, finiture gotiche ed effetto legno ad alta fedeltà.',
+    tags: ['Certificazione QUALICOAT', 'Trattamento marino costiero', 'RAL, tinto legno e gotici'],
   },
 ];
 ---
@@ -99,19 +80,20 @@ const items = [
         id={`panel-${index}`}
         role="tabpanel"
         aria-labelledby={`tab-${index}`}
+        tabindex="0"
         hidden={index !== 0}
       >
         <div class="panel-image">
           <Image
             src={item.image}
             alt={item.imageAlt}
-            widths={[360, 600]}
-            sizes="(max-width: 960px) 90vw, 36vw"
+            widths={[480, 720, 960]}
+            sizes="(max-width: 960px) 90vw, 38vw"
             format="webp"
-            quality={85}
+            quality={86}
             loading={index === 0 ? 'eager' : 'lazy'}
           />
-          <span class="image-index">0{index + 1} / 06</span>
+          <span class="image-index">0{index + 1} / 0{items.length}</span>
         </div>
         <div class="panel-copy">
           <h3>{item.title}</h3>
@@ -158,7 +140,7 @@ const items = [
 <style>
   .technical-explorer {
     display: grid;
-    grid-template-columns: 290px minmax(0, 1fr);
+    grid-template-columns: 280px minmax(0, 1fr);
     gap: 28px;
     align-items: start;
   }
@@ -176,9 +158,8 @@ const items = [
     align-items: center;
     width: 100%;
     padding: 18px 16px;
-    border: 1px solid transparent;
-    border-radius: 0;
-    color: #a9bfd0;
+    border: 1px solid rgb(255 255 255 / 10%);
+    color: #b4c8d8;
     background: transparent;
     text-align: left;
     cursor: pointer;
@@ -187,19 +168,20 @@ const items = [
 
   .tab-button:hover {
     color: var(--white);
-    background: rgb(255 255 255 / 5%);
+    background: rgb(255 255 255 / 6%);
   }
 
   .tab-button[aria-selected='true'] {
-    border-color: rgb(255 255 255 / 12%);
+    border-color: rgb(243 245 27 / 45%);
     color: var(--white);
-    background: rgb(255 255 255 / 9%);
+    background: rgb(255 255 255 / 10%);
   }
 
   .tab-number {
     color: #a2b8ca;
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     font-weight: 750;
+    font-variant-numeric: tabular-nums;
   }
 
   .tab-button[aria-selected='true'] .tab-number {
@@ -213,13 +195,13 @@ const items = [
   }
 
   .tab-copy strong {
-    font-size: 0.86rem;
+    font-size: 0.9rem;
     font-weight: 700;
     letter-spacing: -0.02em;
   }
 
   .tab-copy small {
-    color: #b0c4d4;
+    color: #b5c8d8;
     font-size: 0.75rem;
   }
 
@@ -239,27 +221,25 @@ const items = [
 
   .technical-panel {
     overflow: hidden;
-    border-radius: 0;
     background: var(--card);
-    box-shadow: none;
   }
 
   .technical-panel:not([hidden]) {
     display: grid;
     grid-template-columns: minmax(280px, 0.88fr) minmax(340px, 1.12fr);
-    animation: panel-in 350ms ease both;
+    animation: panel-in 320ms ease both;
   }
 
   .panel-image {
     position: relative;
     min-height: 100%;
-    background: #eef1f2;
+    background: var(--surface);
   }
 
   .panel-image img {
     width: 100%;
     height: 100%;
-    min-height: 560px;
+    min-height: 520px;
     object-fit: cover;
   }
 
@@ -269,13 +249,12 @@ const items = [
     left: 20px;
     padding: 7px 12px;
     border: 1px solid rgb(255 255 255 / 45%);
-    border-radius: 0;
     color: var(--white);
-    background: rgb(6 46 80 / 65%);
-    backdrop-filter: blur(10px);
+    background: rgb(6 46 80 / 72%);
     font-size: 0.75rem;
     font-weight: 750;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.1em;
+    font-variant-numeric: tabular-nums;
   }
 
   .panel-copy {
@@ -283,25 +262,15 @@ const items = [
     padding: clamp(30px, 4vw, 52px);
   }
 
-  .panel-kicker {
-    display: block;
-    margin-bottom: 15px;
-    color: var(--blue);
-    font-size: 0.75rem;
-    font-weight: 800;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
   .panel-copy h3 {
     margin-bottom: 18px;
-    font-size: clamp(1.75rem, 2.6vw, 2.55rem);
+    font-size: clamp(1.75rem, 2.6vw, 2.5rem);
   }
 
   .panel-copy > p {
     margin-bottom: 26px;
     color: var(--muted);
-    font-size: 0.9rem;
+    font-size: 0.94rem;
     line-height: 1.75;
   }
 
@@ -311,11 +280,11 @@ const items = [
 
   .spec-list > div {
     display: grid;
-    grid-template-columns: 112px 1fr;
+    grid-template-columns: 124px 1fr;
     gap: 14px;
     padding-block: 10px;
     border-top: 1px solid var(--line);
-    font-size: 0.82rem;
+    font-size: 0.84rem;
     line-height: 1.5;
   }
 
@@ -342,11 +311,10 @@ const items = [
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    padding: 8px 11px;
-    border-radius: 0;
+    padding: 8px 12px;
     color: var(--blue-ink);
     background: var(--blue-soft);
-    font-size: 0.75rem;
+    font-size: 0.8rem;
     font-weight: 700;
   }
 
@@ -368,7 +336,7 @@ const items = [
     }
 
     .technical-panel:not([hidden]) {
-      grid-template-columns: 0.8fr 1.2fr;
+      grid-template-columns: 0.82fr 1.18fr;
     }
 
     .panel-copy {
@@ -376,7 +344,7 @@ const items = [
     }
 
     .panel-image img {
-      min-height: 620px;
+      min-height: 540px;
     }
 
     .spec-list > div {
@@ -392,13 +360,13 @@ const items = [
 
     .tab-list {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
 
     .tab-button {
+      grid-template-columns: 24px 1fr;
       padding: 14px 12px;
-      border-color: rgb(255 255 255 / 12%);
     }
 
     .tab-button svg {
@@ -410,7 +378,7 @@ const items = [
     }
 
     .panel-image img {
-      min-height: 520px;
+      min-height: 460px;
     }
   }
 
@@ -420,7 +388,6 @@ const items = [
     }
 
     .tab-button {
-      grid-template-columns: 24px 1fr;
       min-height: 56px;
       padding: 12px;
     }
@@ -432,15 +399,15 @@ const items = [
     .panel-image img {
       height: auto;
       min-height: 0;
-      aspect-ratio: 1 / 0.86;
+      aspect-ratio: 1 / 0.84;
     }
 
     .panel-copy {
-      padding: 30px 24px;
+      padding: 28px 22px;
     }
 
     .spec-list > div {
-      grid-template-columns: 100px 1fr;
+      grid-template-columns: 112px 1fr;
       gap: 12px;
     }
   }

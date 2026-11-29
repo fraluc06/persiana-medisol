@@ -9,7 +9,7 @@ const mapExternalUrl = `https://www.google.com/maps/d/viewer?mid=${mapId}`;
     <div class="partner-map-heading" data-reveal>
       <div class="section-heading">
         <h2 id="partner-map-title">Cerca i produttori autorizzati vicino a te.</h2>
-        <p>Esplora la rete Medisol in Italia e seleziona un segnaposto per trovare il serramentista partner nella tua zona.</p>
+        <p>Rete attiva in tutta Italia: attiva la mappa e seleziona un segnaposto per trovare il serramentista partner Medisol nella tua provincia.</p>
       </div>
       <a
         class="map-external-link"
@@ -35,6 +35,9 @@ const mapExternalUrl = `https://www.google.com/maps/d/viewer?mid=${mapId}`;
           Attiva la mappa interattiva
         </button>
       </div>
+      <button type="button" class="map-lock-btn" hidden data-map-lock>
+        Blocca mappa per scorrere
+      </button>
       <iframe
         src={mapEmbedUrl}
         title="Mappa dei produttori autorizzati Medisol"
@@ -42,12 +45,17 @@ const mapExternalUrl = `https://www.google.com/maps/d/viewer?mid=${mapId}`;
         referrerpolicy="no-referrer-when-downgrade"
         allowfullscreen
       ></iframe>
+      <noscript>
+        <p class="map-noscript">
+          La mappa interattiva richiede JavaScript. <a href={mapExternalUrl} target="_blank" rel="noopener noreferrer">Aprila su Google Maps</a> oppure contattaci al <a href="tel:+390776811556">+39 0776 811556</a>.
+        </p>
+      </noscript>
     </div>
 
     <div class="map-fallbacks" data-reveal>
       <div class="map-fallback-item">
         <strong>Non trovi un produttore vicino al tuo comune?</strong>
-        <p>Scrivici la tua zona o chiamaci al <a href="tel:+390776811556">+39 0776 811556</a>: ti segnaliamo il serramentista partner più vicino.</p>
+        <p><a href="#contatti">Scrivici la tua zona</a> o chiamaci al <a href="tel:+390776811556">+39 0776 811556</a>: ti segnaliamo il serramentista partner più vicino.</p>
       </div>
       <div class="map-fallback-item">
         <strong>La tua provincia non è ancora coperta?</strong>
@@ -60,20 +68,26 @@ const mapExternalUrl = `https://www.google.com/maps/d/viewer?mid=${mapId}`;
 <script>
   const mapContainer = document.querySelector('[data-map-container]');
   const mapGuard = document.querySelector('[data-map-guard]');
-  const mapActivate = document.querySelector('[data-map-activate]');
+  const mapActivate = /** @type {HTMLButtonElement | null} */ (
+    document.querySelector('[data-map-activate]')
+  );
+  const mapLock = /** @type {HTMLButtonElement | null} */ (
+    document.querySelector('[data-map-lock]')
+  );
 
-  if (mapContainer && mapGuard && mapActivate) {
+  if (mapContainer && mapGuard && mapActivate && mapLock) {
     mapActivate.addEventListener('click', () => {
       mapGuard.setAttribute('hidden', '');
+      mapLock.removeAttribute('hidden');
       mapContainer.classList.add('is-active');
+      mapLock.focus();
     });
 
-    // Re-enable scroll protection when pointer leaves the map on desktop
-    mapContainer.addEventListener('mouseleave', () => {
-      if (mapContainer.classList.contains('is-active')) {
-        mapGuard.removeAttribute('hidden');
-        mapContainer.classList.remove('is-active');
-      }
+    mapLock.addEventListener('click', () => {
+      mapLock.setAttribute('hidden', '');
+      mapGuard.removeAttribute('hidden');
+      mapContainer.classList.remove('is-active');
+      mapActivate.focus();
     });
   }
 </script>
@@ -141,11 +155,13 @@ const mapExternalUrl = `https://www.google.com/maps/d/viewer?mid=${mapId}`;
     background: linear-gradient(180deg, transparent 58%, rgb(6 46 80 / 28%) 100%);
   }
 
-  .map-guard[hidden] {
+  .map-guard[hidden],
+  .map-lock-btn[hidden] {
     display: none;
   }
 
-  .map-activate-btn {
+  .map-activate-btn,
+  .map-lock-btn {
     display: inline-flex;
     min-height: 46px;
     align-items: center;
@@ -160,7 +176,15 @@ const mapExternalUrl = `https://www.google.com/maps/d/viewer?mid=${mapId}`;
     transition: background-color 180ms ease, color 180ms ease;
   }
 
-  .map-activate-btn:hover {
+  .map-lock-btn {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 3;
+  }
+
+  .map-activate-btn:hover,
+  .map-lock-btn:hover {
     color: var(--blue-deep);
     background: var(--yellow);
   }
@@ -175,6 +199,20 @@ const mapExternalUrl = `https://www.google.com/maps/d/viewer?mid=${mapId}`;
     width: 100%;
     height: clamp(400px, 48vw, 540px);
     border: 0;
+  }
+
+  .map-noscript {
+    margin: 0;
+    padding: 20px;
+    color: var(--muted);
+    background: var(--card);
+    font-size: 0.88rem;
+  }
+
+  .map-noscript a {
+    color: var(--blue);
+    font-weight: 700;
+    text-decoration: underline;
   }
 
   .map-fallbacks {

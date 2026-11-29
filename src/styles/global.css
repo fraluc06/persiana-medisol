@@ -288,6 +288,19 @@ p, li {
   background: #fbfc4f;
 }
 
+.button--light {
+  border-color: var(--white);
+  color: var(--blue-deep);
+  background: var(--white);
+  box-shadow: none;
+}
+
+.button--light:hover {
+  border-color: var(--blue-soft);
+  color: var(--blue-deep);
+  background: var(--blue-soft);
+}
+
 .button--outline {
   border-color: var(--line);
   color: var(--blue-ink);
@@ -465,6 +478,13 @@ p, li {
   background: var(--yellow);
   transform-origin: top center;
   transform: scaleY(0);
+}
+
+@media (max-width: 960px) {
+  .scroll-rail {
+    pointer-events: none;
+    touch-action: pan-y;
+  }
 }
 
 html {

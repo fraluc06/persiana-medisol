@@ -24,7 +24,7 @@ const structuredData = {
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#075da8" data-theme-color />
     <script is:inline>
       (() => {
@@ -118,7 +118,7 @@ const structuredData = {
         window.addEventListener('resize', scheduleRail);
         updateScrollRail();
 
-        // Allow direct click/drag scrolling on the custom rail
+        // Allow direct click/drag scrolling on fine pointers without interfering with mobile thumb swipes
         let dragging = false;
         const scrollToClientY = (clientY) => {
           const rect = scrollRail.getBoundingClientRect();
@@ -127,6 +127,7 @@ const structuredData = {
           window.scrollTo({ top: ratio * maxScroll, behavior: 'auto' });
         };
         scrollRail.addEventListener('pointerdown', (e) => {
+          if (e.pointerType === 'touch') return;
           dragging = true;
           scrollRail.setPointerCapture?.(e.pointerId);
           scrollToClientY(e.clientY);

@@ -6,6 +6,11 @@ const menu = /** @type {HTMLElement | null} */ (
 );
 
 if (toggle && menu) {
+  const getFocusable = () =>
+    Array.from(
+      menu.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'),
+    );
+
   /** @param {boolean} open */
   const setMenu = (open) => {
     toggle.setAttribute('aria-expanded', String(open));
@@ -14,6 +19,11 @@ if (toggle && menu) {
     document.body.classList.toggle('menu-open', open);
     toggle.classList.toggle('is-open', open);
     menu.classList.toggle('is-open', open);
+
+    if (open) {
+      const firstLink = getFocusable()[0];
+      if (firstLink instanceof HTMLElement) firstLink.focus();
+    }
   };
 
   toggle.addEventListener('click', () => {
@@ -25,9 +35,27 @@ if (toggle && menu) {
   });
 
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    if (!isOpen) return;
+
+    if (event.key === 'Escape') {
       setMenu(false);
       toggle.focus();
+      return;
+    }
+
+    if (event.key === 'Tab') {
+      const focusables = [toggle, ...getFocusable()].filter((el) => el instanceof HTMLElement);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
 
@@ -44,7 +72,12 @@ const themeColor = /** @type {HTMLMetaElement | null} */ (
   document.querySelector('[data-theme-color]')
 );
 const systemColorScheme = window.matchMedia('(prefers-color-scheme: dark)');
-let savedTheme = localStorage.getItem('medisol-theme');
+let savedTheme = null;
+try {
+  savedTheme = localStorage.getItem('medisol-theme');
+} catch {
+  savedTheme = null;
+}
 
 /** @param {'light' | 'dark'} theme */
 const applyTheme = (theme) => {
@@ -84,29 +117,53 @@ systemColorScheme.addEventListener('change', (event) => {
   }
 });
 
-// Scrollspy: highlight active nav link
+// Full-page scrollspy: tracks all sections and clears highlight cleanly on non-nav bands
 const navLinks = Array.from(document.querySelectorAll('.desktop-nav a'));
-const sectionMap = new Map();
+const linkByHash = new Map();
 navLinks.forEach((link) => {
   const hash = link.getAttribute('href')?.split('#')[1];
-  if (hash) {
-    const section = document.getElementById(hash);
-    if (section) sectionMap.set(section, link);
-  }
+  if (hash) linkByHash.set(hash, link);
 });
-if (sectionMap.size && 'IntersectionObserver' in window) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        const link = sectionMap.get(entry.target);
-        if (!link) return;
-        if (entry.isIntersecting) {
-          navLinks.forEach((l) => l.classList.remove('is-active'));
-          link.classList.add('is-active');
-        }
-      });
-    },
-    { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
-  );
-  sectionMap.forEach((_, section) => observer.observe(section));
+
+const trackedSections = Array.from(document.querySelectorAll('main section[id], #contesti'));
+if (trackedSections.length && navLinks.length) {
+  let spyTick = false;
+  const updateActiveNav = () => {
+    spyTick = false;
+    const probeY = window.scrollY + 180;
+    let activeId = '';
+
+    for (const section of trackedSections) {
+      const top = section.getBoundingClientRect().top + window.scrollY;
+      if (top <= probeY) {
+        activeId = section.id;
+      }
+    }
+
+    // Near document bottom, always highlight #contatti if present
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80) {
+      if (linkByHash.has('contatti')) activeId = 'contatti';
+    }
+
+    navLinks.forEach((link) => {
+      const isMatch = link === linkByHash.get(activeId);
+      link.classList.toggle('is-active', isMatch);
+      if (isMatch) {
+        link.setAttribute('aria-current', 'location');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+  };
+
+  const scheduleSpy = () => {
+    if (!spyTick) {
+      spyTick = true;
+      requestAnimationFrame(updateActiveNav);
+    }
+  };
+
+  window.addEventListener('scroll', scheduleSpy, { passive: true });
+  window.addEventListener('resize', scheduleSpy);
+  updateActiveNav();
 }
