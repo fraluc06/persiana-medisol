@@ -158,6 +158,14 @@ select:focus-visible {
   outline-offset: 4px;
 }
 
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
 .container {
   width: min(calc(100% - 48px), var(--container));
   margin-inline: auto;
