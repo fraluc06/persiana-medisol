@@ -1288,10 +1288,18 @@ const audiences = [
     width: 48px;
     height: 48px;
     border: 0;
-    background: rgb(255 255 255 / 80%);
+    background: rgb(255 255 255 / 30%);
     color: var(--blue-deep);
     font-size: 2rem;
     cursor: pointer;
+    opacity: 0.6;
+    transition: opacity 200ms ease, background-color 200ms ease, color 200ms ease;
+  }
+
+  .emotion-nav:hover {
+    opacity: 1;
+    background: rgb(255 255 255 / 70%);
+    color: var(--blue-brand);
   }
 
   .emotion-prev { left: 12px; }
