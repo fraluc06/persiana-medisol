@@ -495,10 +495,7 @@ const audiences = [
         </div>
 
         <p class="contact-reassurance" data-reveal>
-          I link aprono il tuo programma di posta.
-          <br>Se usi Gmail o altre webmail copia <strong>info@medisol.it</strong> qui sotto o scrivici su WhatsApp.
-          <br>Nessun modulo online, nessuna profilazione (<a href="/privacy-policy/">informativa privacy</a>).
-          <br>Le immagini in questa pagina con gli esempi di uso della persiana in contesti abitativi sono generate dall’IA.
+          I link aprono il tuo programma di posta. Se usi Gmail o altre webmail, copia <strong>info@medisol.it</strong> qui sotto o scrivici su WhatsApp. Nessun modulo online, nessuna profilazione (<a href="/privacy-policy/">informativa privacy</a>).
         </p>
 
         <div class="contact-direct-bar" data-reveal>
@@ -690,8 +687,11 @@ const audiences = [
         pauseBtn.setAttribute('title', userPaused ? 'Riprendi' : 'Metti in pausa');
       };
 
+      const stage = showcase.querySelector('.showcase-stage');
+
       pauseBtn?.addEventListener('click', () => {
         userPaused = !userPaused;
+        focusPaused = false;
         syncPauseButton();
         if (userPaused) {
           stopTimer();
@@ -701,21 +701,23 @@ const audiences = [
         }
       });
 
-      showcase.addEventListener('mouseenter', () => {
+      stage?.addEventListener('mouseenter', () => {
         hoverPaused = true;
         stopTimer();
         resetProgressAnimation();
       });
 
-      showcase.addEventListener('mouseleave', () => {
+      stage?.addEventListener('mouseleave', () => {
         hoverPaused = false;
         startTimer();
       });
 
-      showcase.addEventListener('focusin', () => {
-        focusPaused = true;
-        stopTimer();
-        resetProgressAnimation();
+      showcase.addEventListener('focusin', (event) => {
+        if (event.target instanceof Element && event.target.matches(':focus-visible')) {
+          focusPaused = true;
+          stopTimer();
+          resetProgressAnimation();
+        }
       });
 
       showcase.addEventListener('focusout', (event) => {
@@ -736,7 +738,6 @@ const audiences = [
       });
 
       let touchStartX = 0;
-      const stage = showcase.querySelector('.showcase-stage');
       stage?.addEventListener(
         'touchstart',
         (e) => {
@@ -1074,7 +1075,7 @@ const audiences = [
   }
 
   .showcase-progress-bar.is-running {
-    animation: showcase-timer 3000ms linear forwards;
+    animation: showcase-timer 7000ms linear forwards;
   }
 
   @keyframes showcase-timer {
@@ -1626,10 +1627,12 @@ const audiences = [
   }
 
   .contact-reassurance {
+    max-width: 68ch;
     margin: 0 0 22px;
     color: #cde0ef;
-    font-size: 0.84rem;
-    line-height: 1.6;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    text-wrap: pretty;
   }
 
   .contact-reassurance strong {
