@@ -3,7 +3,6 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import TechnicalShowcase from '../components/TechnicalShowcase.astro';
-import PartnerMap from '../components/PartnerMap.astro';
 import Footer from '../components/Footer.astro';
 import facciataMed from '../assets/facciata-mediterranea.png';
 import casaAutunno from '../assets/casa-mediterranea-autunno.png';
@@ -155,7 +154,7 @@ const audiences = [
     subtitle: 'Privati e proprietari di casa',
     text: 'Alta resistenza al vento, lunga durata con l’installazione affidata a un produttore autorizzato Medisol vicino a te.',
     cta: 'Trova un produttore vicino',
-    href: '#rivenditori',
+    href: '#contatti',
     icon: 'home',
   },
   {
@@ -195,7 +194,7 @@ const audiences = [
           </h1>
           <p class="hero-lead">Progettiamo profili in alluminio per persiane che uniscono resistenza al vento, durata ed eleganza in ogni contesto abitativo.</p>
           <div class="hero-actions">
-            <a class="button button--primary" href="#rivenditori">
+            <a class="button button--primary" href="#contatti">
               Trova un produttore
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
@@ -454,8 +453,6 @@ const audiences = [
         </div>
       </div>
     </section>
-
-    <PartnerMap />
 
     <section class="section contact-section" id="contatti" aria-labelledby="contact-title">
       <div class="container contact-shell">
