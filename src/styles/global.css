@@ -34,30 +34,6 @@
   --font: 'Manrope Variable', 'Avenir Next', 'Segoe UI', sans-serif;
 }
 
-:root[data-theme='dark'] {
-  color-scheme: dark;
-  --blue: #69baff;
-  --blue-ink: #e7f0f7;
-  --blue-soft: #123a56;
-  --yellow-soft: #343b16;
-  --ink: #d9e4ec;
-  --muted: #b0b8c0;
-  --line: #2a4050;
-  --surface: #0a1c29;
-  --page: #071620;
-  --card: #0e2432;
-  --header-bg: rgb(7 22 32 / 90%);
-  --hero-bg: linear-gradient(135deg, #071620 0%, #071620 56%, #0b2231 100%);
-  --input-bg: #0a1c28;
-  --glass-card: rgb(14 36 50 / 94%);
-  --glass-border: rgb(255 255 255 / 14%);
-  --nav-muted: #b4c4d0;
-  --logo-bg: #ffffff;
-  --logo-padding: 7px 11px;
-  --shadow-sm: none;
-  --shadow-lg: none;
-}
-
 *,
 *::before,
 *::after {

@@ -78,59 +78,6 @@ if (toggle && menu) {
   });
 }
 
-const themeToggle = /** @type {HTMLButtonElement | null} */ (
-  document.querySelector('[data-theme-toggle]')
-);
-const root = document.documentElement;
-const themeColor = /** @type {HTMLMetaElement | null} */ (
-  document.querySelector('[data-theme-color]')
-);
-const systemColorScheme = window.matchMedia('(prefers-color-scheme: dark)');
-let savedTheme = null;
-try {
-  savedTheme = localStorage.getItem('medisol-theme');
-} catch {
-  savedTheme = null;
-}
-
-/** @param {'light' | 'dark'} theme */
-const applyTheme = (theme) => {
-  const isDark = theme === 'dark';
-  root.dataset.theme = theme;
-  root.style.colorScheme = theme;
-  themeToggle?.classList.toggle('is-dark', isDark);
-  themeToggle?.setAttribute('aria-pressed', String(isDark));
-  themeToggle?.setAttribute('aria-label', isDark ? 'Attiva modalità chiara' : 'Attiva modalità scura');
-  themeToggle?.setAttribute('title', isDark ? 'Attiva modalità chiara' : 'Attiva modalità scura');
-  if (themeColor) themeColor.content = isDark ? '#071620' : '#075da8';
-};
-
-const initialTheme =
-  savedTheme === 'dark' || savedTheme === 'light'
-    ? savedTheme
-    : systemColorScheme.matches
-      ? 'dark'
-      : 'light';
-
-applyTheme(initialTheme);
-
-themeToggle?.addEventListener('click', () => {
-  const nextTheme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  try {
-    localStorage.setItem('medisol-theme', nextTheme);
-    savedTheme = nextTheme;
-  } catch {
-    savedTheme = nextTheme;
-  }
-  applyTheme(nextTheme);
-});
-
-systemColorScheme.addEventListener('change', (event) => {
-  if (savedTheme !== 'dark' && savedTheme !== 'light') {
-    applyTheme(event.matches ? 'dark' : 'light');
-  }
-});
-
 // Full-page scrollspy: tracks all sections and clears highlight cleanly on non-nav bands
 const navLinks = Array.from(document.querySelectorAll('.desktop-nav a'));
 const linkByHash = new Map();

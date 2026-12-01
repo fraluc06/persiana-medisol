@@ -14,14 +14,31 @@ import Footer from '../components/Footer.astro';
   <main id="contenuto">
     <section class="privacy-hero">
       <div class="container">
+        <a class="privacy-back" href="/"><span aria-hidden="true">←</span> Torna alla home</a>
         <h1>Informativa sul trattamento dei dati personali</h1>
         <p>Informativa resa ai sensi dell’articolo 13 del Regolamento (UE) 2016/679 (“GDPR”) agli utenti del sito persiana.medisol.it e a chi contatta Medisol.</p>
-        <p class="privacy-updated">Ultimo aggiornamento: 29 novembre 2026</p>
+        <p class="privacy-updated">Ultimo aggiornamento: 1 dicembre 2026</p>
       </div>
     </section>
 
     <div class="privacy-main">
       <div class="container privacy-layout">
+        <details class="privacy-mobile-index">
+          <summary>Indice dell’informativa</summary>
+          <nav aria-label="Indice dell’informativa mobile">
+            <a href="#titolare">1. Titolare del trattamento</a>
+            <a href="#dati">2. Dati trattati</a>
+            <a href="#finalita">3. Finalità e basi giuridiche</a>
+            <a href="#modulo">4. Contatto via e-mail</a>
+            <a href="#destinatari">5. Destinatari e trasferimenti</a>
+            <a href="#terze-parti">6. Servizi di terze parti</a>
+            <a href="#conservazione">7. Conservazione</a>
+            <a href="#diritti">8. Diritti e reclamo</a>
+            <a href="#conferimento">9. Conferimento e sicurezza</a>
+            <a href="#aggiornamenti">10. Aggiornamenti</a>
+          </nav>
+        </details>
+
         <aside class="privacy-index" aria-label="Indice dell’informativa">
           <strong>In questa pagina</strong>
           <a href="#titolare">1. Titolare del trattamento</a>
@@ -55,9 +72,7 @@ import Footer from '../components/Footer.astro';
             <h3>Dati forniti volontariamente</h3>
             <p>Quando l’utente ci contatta può trasmettere nome e cognome, indirizzo email, profilo personale o professionale e le informazioni contenute nel messaggio. Chiediamo di non inserire dati particolari ai sensi dell’articolo 9 GDPR o informazioni non necessarie alla richiesta.</p>
             <h3>Dati di navigazione e log tecnici</h3>
-            <p>I sistemi informatici e il provider che ospita il sito possono registrare indirizzo IP, data e ora della richiesta, pagine visitate, browser, sistema operativo e altri parametri tecnici indispensabili per erogare il servizio, diagnosticare errori e garantire la sicurezza.</p>
-            <h3>Preferenza del tema</h3>
-            <p>La scelta tra modalità chiara e scura viene salvata sul dispositivo dell’utente nell’archiviazione locale del browser, con la chiave <code>medisol-theme</code>. Questa preferenza non viene trasmessa a Medisol.</p>
+            <p>Medisol non raccoglie né conserva direttamente indirizzi IP, log di navigazione o statistiche di visita. Tuttavia, il provider che ospita il sito (<strong>Aruba S.p.A.</strong>) può registrare automaticamente nei propri sistemi — per finalità proprie di erogazione del servizio, manutenzione tecnica e sicurezza informatica — dati quali indirizzo IP, data e ora della richiesta, pagine visitate, browser e sistema operativo, secondo le proprie informative e politiche di gestione.</p>
           </section>
 
           <section id="finalita">
@@ -91,14 +106,14 @@ import Footer from '../components/Footer.astro';
             <p>Medisol non controlla le modalità con cui Google tratta questi dati. È possibile consultare l’<a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener noreferrer">informativa privacy di Google</a> e gestire le preferenze dal proprio account o browser.</p>
             <h3>Collegamenti esterni</h3>
             <p>Il sito non incorpora video o contenuti multimediali di terze parti. Eventuali collegamenti esterni rimandano a siti di terzi, il cui trattamento dei dati è disciplinato dalle rispettive informative.</p>
-            <h3>Font e preferenze locali</h3>
-            <p>Il font Manrope è servito localmente dal sito, senza connessioni a servizi di font esterni. Il sito non installa direttamente cookie di profilazione propri. L’utente può eliminare la preferenza del tema cancellando i dati dei siti nel proprio browser.</p>
+            <h3>Cookie, font e archiviazione locale</h3>
+            <p>Il sito non utilizza cookie (né tecnici propri né di profilazione) e non salva preferenze o dati nell’archiviazione locale del browser (<code>localStorage</code> o <code>sessionStorage</code>). Il font Manrope è servito localmente dal sito, senza connessioni a servizi di font esterni.</p>
           </section>
 
           <section id="conservazione">
             <h2>7. Tempi e criteri di conservazione</h2>
             <p>La corrispondenza viene conservata per il tempo necessario a gestire la richiesta e per le eventuali successive esigenze amministrative, contrattuali, contabili o di tutela legale ad essa collegate. Al termine del periodo applicabile, i dati vengono cancellati o anonimizzati.</p>
-            <p>I log tecnici sono conservati dal provider per il tempo strettamente necessario alle finalità di funzionamento, sicurezza e diagnosi. La preferenza del tema rimane sul dispositivo fino alla cancellazione dei dati del sito effettuata dall’utente.</p>
+            <p>Medisol non conserva log tecnici di navigazione. Eventuali log registrati automaticamente dal provider di hosting (Aruba S.p.A.) sono gestiti e conservati direttamente da quest’ultimo per il tempo strettamente necessario alle proprie finalità di funzionamento, sicurezza e diagnosi.</p>
           </section>
 
           <section id="diritti">
@@ -117,7 +132,7 @@ import Footer from '../components/Footer.astro';
 
           <section id="conferimento">
             <h2>9. Natura del conferimento e sicurezza</h2>
-            <p>I campi indicati come obbligatori nel modulo sono necessari per preparare e gestire la richiesta di contatto. Il mancato conferimento può impedire al titolare di rispondere. Il conferimento per finalità diverse o ulteriori è facoltativo.</p>
+            <p>I dati forniti volontariamente via e-mail o WhatsApp sono necessari per gestire la richiesta di contatto. Il mancato conferimento può impedire al titolare di rispondere. Il conferimento per finalità diverse o ulteriori è facoltativo.</p>
             <p>Medisol adotta misure tecniche e organizzative ragionevoli e proporzionate per proteggere le informazioni trattate da accessi non autorizzati, perdita, alterazione o divulgazione indebita. Anche l’utente è invitato a mantenere aggiornati browser, dispositivi e programma di posta elettronica.</p>
           </section>
 
@@ -135,37 +150,48 @@ import Footer from '../components/Footer.astro';
 </BaseLayout>
 
 <style>
-  :global(.site-header) {
-    background: var(--page);
-    backdrop-filter: none;
+  .privacy-hero {
+    padding-block: clamp(112px, 10vw, 136px) clamp(56px, 7vw, 84px);
+    color: #d7e6f2;
+    background: var(--blue-dark);
   }
 
-  .privacy-hero {
-    padding-block: clamp(64px, 8vw, 108px) clamp(56px, 7vw, 88px);
-    color: #c5d6e4;
-    background: var(--blue-deep);
+  .privacy-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 20px;
+    color: var(--yellow);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    transition: opacity 180ms ease;
+  }
+
+  .privacy-back:hover {
+    opacity: 0.85;
   }
 
   .privacy-hero h1 {
-    max-width: 900px;
-    margin-bottom: 24px;
+    max-width: 780px;
+    margin-bottom: 20px;
     color: var(--white);
-    font-size: clamp(2.65rem, 5.5vw, 4.8rem);
+    font-size: clamp(2.1rem, 3.6vw, 3.25rem);
+    text-wrap: balance;
   }
 
   .privacy-hero p {
-    max-width: 780px;
+    max-width: 68ch;
     margin-bottom: 0;
-    font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+    font-size: clamp(0.95rem, 1.4vw, 1.06rem);
+    line-height: 1.65;
+    text-wrap: pretty;
   }
 
-  .privacy-hero .eyebrow {
-    color: #c5d6e4;
-  }
-
-  .privacy-updated {
-    margin-top: 22px;
-    font-size: 0.75rem !important;
+  .privacy-hero .privacy-updated {
+    margin-top: 20px;
+    color: #bdd6e8;
+    font-size: 0.78rem;
     font-weight: 700;
   }
 
@@ -176,9 +202,13 @@ import Footer from '../components/Footer.astro';
 
   .privacy-layout {
     display: grid;
-    grid-template-columns: 240px minmax(0, 780px);
+    grid-template-columns: 240px minmax(0, 720px);
     gap: clamp(44px, 7vw, 90px);
     justify-content: space-between;
+  }
+
+  .privacy-mobile-index {
+    display: none;
   }
 
   .privacy-index {
@@ -202,7 +232,7 @@ import Footer from '../components/Footer.astro';
 
   .privacy-index a {
     color: var(--muted);
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     line-height: 1.45;
     padding-block: 2px;
     transition: color 180ms ease;
@@ -230,15 +260,17 @@ import Footer from '../components/Footer.astro';
 
   .privacy-content h3 {
     margin: 28px 0 10px;
-    font-size: 1.18rem;
+    font-size: 1.15rem;
     letter-spacing: -0.02em;
   }
 
   .privacy-content p,
   .privacy-content li {
+    max-width: 68ch;
     color: var(--muted);
-    font-size: 0.92rem;
-    line-height: 1.85;
+    font-size: 1rem;
+    line-height: 1.7;
+    text-wrap: pretty;
   }
 
   .privacy-content strong {
@@ -285,28 +317,60 @@ import Footer from '../components/Footer.astro';
   }
 
   .privacy-note {
-    margin: 0;
+    margin: 20px 0 0;
     padding: 18px 22px;
     border-left: 4px solid var(--yellow);
     border-radius: 0;
     background: var(--surface);
   }
 
+  @media (max-width: 960px) {
+    .privacy-hero {
+      padding-block: 116px 56px;
+    }
+  }
+
   @media (max-width: 900px) {
     .privacy-layout {
       grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
     }
 
     .privacy-index {
       display: none;
     }
+
+    .privacy-mobile-index {
+      display: block;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+
+    .privacy-mobile-index summary {
+      padding: 14px 18px;
+      color: var(--blue-ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .privacy-mobile-index nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 18px 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 12px;
+    }
+
+    .privacy-mobile-index nav a {
+      padding-block: 4px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
   }
 
   @media (max-width: 600px) {
-    .privacy-hero {
-      padding-block: 120px 60px;
-    }
-
     .privacy-content section + section {
       margin-top: 40px;
       padding-top: 40px;

@@ -25,29 +25,9 @@ const structuredData = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#075da8" data-theme-color />
+    <meta name="theme-color" content="#075da8" />
     <script is:inline>
-      (() => {
-        document.documentElement.classList.add('js');
-
-        let theme = 'light';
-        try {
-          const savedTheme = localStorage.getItem('medisol-theme');
-          theme = savedTheme === 'dark' || savedTheme === 'light'
-            ? savedTheme
-            : window.matchMedia('(prefers-color-scheme: dark)').matches
-              ? 'dark'
-              : 'light';
-        } catch {
-          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-
-        document.documentElement.dataset.theme = theme;
-        document.documentElement.style.colorScheme = theme;
-
-        const themeColor = document.querySelector('[data-theme-color]');
-        if (themeColor) themeColor.setAttribute('content', theme === 'dark' ? '#071620' : '#075da8');
-      })();
+      document.documentElement.classList.add('js');
     </script>
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />

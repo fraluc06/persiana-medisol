@@ -30,27 +30,6 @@ const mobileLinks = [
     </nav>
 
     <div class="header-actions">
-      <button
-        class="theme-toggle"
-        type="button"
-        aria-pressed="false"
-        aria-label="Attiva modalità scura"
-        title="Attiva modalità scura"
-        data-theme-toggle
-      >
-        <span class="theme-icon theme-icon--moon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-            <path d="M20 15.4A8.5 8.5 0 0 1 8.6 4 8.5 8.5 0 1 0 20 15.4Z" stroke-linejoin="round" />
-          </svg>
-        </span>
-        <span class="theme-icon theme-icon--sun" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-            <circle cx="12" cy="12" r="3.5" />
-            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8" stroke-linecap="round" />
-          </svg>
-        </span>
-      </button>
-
       <a class="header-cta header-cta--secondary" href={contactHref}>
         Diventa partner
       </a>
@@ -134,48 +113,6 @@ const mobileLinks = [
     flex: 0 0 auto;
     align-items: center;
     gap: 10px;
-  }
-
-  .theme-toggle {
-    display: grid;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border: 1px solid var(--line);
-    color: var(--blue-ink);
-    background: var(--card);
-    cursor: pointer;
-    place-items: center;
-    transition: border-color 180ms ease, color 180ms ease, background-color 240ms ease, transform 180ms ease;
-  }
-
-  .theme-toggle:hover {
-    border-color: var(--blue);
-    color: var(--blue);
-    transform: rotate(12deg);
-  }
-
-  .theme-icon {
-    display: grid;
-    grid-area: 1 / 1;
-    place-items: center;
-  }
-
-  .theme-icon svg {
-    width: 20px;
-    height: 20px;
-  }
-
-  .theme-toggle .theme-icon--sun {
-    display: none;
-  }
-
-  .theme-toggle.is-dark .theme-icon--moon {
-    display: none;
-  }
-
-  .theme-toggle.is-dark .theme-icon--sun {
-    display: grid;
   }
 
   .brand img {
