@@ -47,7 +47,6 @@ const structuredData = {
   </head>
   <body>
     <a class="skip-link" href="#contenuto">Vai al contenuto</a>
-    <div class="scroll-rail" aria-hidden="true"><span class="scroll-rail__thumb"></span><span class="scroll-rail__fill"></span></div>
     <slot />
 
     <script>
@@ -70,55 +69,6 @@ const structuredData = {
         );
 
         revealItems.forEach((item) => revealObserver.observe(item));
-      }
-
-      const scrollRail = document.querySelector('.scroll-rail');
-      const scrollRailFill = document.querySelector('.scroll-rail__fill');
-      const scrollRailThumb = document.querySelector('.scroll-rail__thumb');
-      if (scrollRail && scrollRailFill) {
-        let ticking = false;
-        const updateScrollRail = () => {
-          ticking = false;
-          const scrollTop = window.scrollY || document.documentElement.scrollTop;
-          const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-          const ratio = scrollHeight > 0 ? Math.min(Math.max(scrollTop / scrollHeight, 0), 1) : 0;
-          scrollRailFill.style.transform = `scaleY(${ratio})`;
-          if (scrollRailThumb) {
-            const railHeight = scrollRail.clientHeight || window.innerHeight;
-            scrollRailThumb.style.transform = `translateY(${ratio * (railHeight - 24)}px)`;
-          }
-        };
-        const scheduleRail = () => {
-          if (!ticking) {
-            ticking = true;
-            requestAnimationFrame(updateScrollRail);
-          }
-        };
-        window.addEventListener('scroll', scheduleRail, { passive: true });
-        window.addEventListener('resize', scheduleRail);
-        updateScrollRail();
-
-        // Allow direct click/drag scrolling on fine pointers without interfering with mobile thumb swipes
-        let dragging = false;
-        const scrollToClientY = (clientY) => {
-          const rect = scrollRail.getBoundingClientRect();
-          const ratio = Math.min(Math.max((clientY - rect.top) / rect.height, 0), 1);
-          const maxScroll = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-          window.scrollTo({ top: ratio * maxScroll, behavior: 'auto' });
-        };
-        scrollRail.addEventListener('pointerdown', (e) => {
-          if (e.pointerType === 'touch') return;
-          dragging = true;
-          scrollRail.setPointerCapture?.(e.pointerId);
-          scrollToClientY(e.clientY);
-        });
-        scrollRail.addEventListener('pointermove', (e) => {
-          if (dragging) scrollToClientY(e.clientY);
-        });
-        const stopDrag = () => { dragging = false; };
-        scrollRail.addEventListener('pointerup', stopDrag);
-        scrollRail.addEventListener('pointercancel', stopDrag);
-        window.addEventListener('blur', stopDrag);
       }
 
       const backToTop = document.querySelector('[data-back-to-top]');
