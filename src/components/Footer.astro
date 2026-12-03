@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
+import { ArrowUp, ExternalLink, Mail } from '@lucide/astro';
 import logo from '../assets/medisol-logo.png';
+import Icon from './Icon.astro';
 
 const year = new Date().getFullYear();
 const sectionPrefix = Astro.url.pathname === '/' ? '' : '/';
@@ -29,8 +31,16 @@ const contactHref = `${sectionPrefix}#contatti`;
 
       <div class="footer-column">
         <p class="footer-heading">Contatti diretti</p>
-        <a class="footer-email" href="mailto:info@medisol.it">info@medisol.it</a>
-        <a href="https://wa.me/393392119790" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>
+        <a class="footer-email inline-link" href="mailto:info@medisol.it">
+          <Mail size={15} aria-hidden="true" />
+          <span>info@medisol.it</span>
+        </a>
+        <a class="inline-link" href="https://wa.me/393392119790" target="_blank" rel="noopener noreferrer">
+          <Icon name="whatsapp" size={14} />
+          <span>Scrivici su WhatsApp</span>
+          <ExternalLink size={13} aria-hidden="true" />
+          <span class="sr-only"> (si apre in una nuova scheda)</span>
+        </a>
         <a href={contactHref}>Richiedi informazioni</a>
         <a href={contactHref}>Diventa produttore partner</a>
       </div>
@@ -39,7 +49,7 @@ const contactHref = `${sectionPrefix}#contatti`;
     <div class="footer-bottom">
       <p>© {year} Medisol S.r.l. Tutti i diritti riservati.</p>
       <p>P. IVA 00604400606</p>
-      <a href="#top">Torna su <span aria-hidden="true">↑</span></a>
+      <a href="#top">Torna su <ArrowUp size={15} class="footer-top-icon" aria-hidden="true" /></a>
     </div>
   </div>
 </footer>
@@ -146,9 +156,8 @@ const contactHref = `${sectionPrefix}#contatti`;
     font-weight: 700;
   }
 
-  .footer-bottom a span {
+  .footer-bottom a .footer-top-icon {
     color: var(--yellow);
-    font-size: 1rem;
   }
 
   @media (max-width: 1050px) {

@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { ArrowLeft, ExternalLink } from '@lucide/astro';
 ---
 
 <BaseLayout
@@ -14,7 +15,7 @@ import Footer from '../components/Footer.astro';
   <main id="contenuto">
     <section class="privacy-hero">
       <div class="container">
-        <a class="privacy-back" href="/"><span aria-hidden="true">←</span> Torna alla home</a>
+        <a class="privacy-back" href="/"><ArrowLeft size={16} aria-hidden="true" /> Torna alla home</a>
         <h1>Informativa sul trattamento dei dati personali</h1>
         <p>Informativa resa ai sensi dell’articolo 13 del Regolamento (UE) 2016/679 (“GDPR”) agli utenti del sito persiana.medisol.it e a chi contatta Medisol.</p>
         <p class="privacy-updated">Ultimo aggiornamento: 1 dicembre 2026</p>
@@ -124,7 +125,7 @@ import Footer from '../components/Footer.astro';
               <li>revoca del consenso, senza pregiudicare la liceità del trattamento precedente.</li>
             </ul>
             <p>Le richieste possono essere inviate a <a href="mailto:info@medisol.it">info@medisol.it</a>. Il titolare risponde di regola entro un mese, tenendo conto della complessità e del numero delle richieste secondo quanto previsto dall’articolo 12 GDPR. In caso di dubbi sull’identità del richiedente possono essere richieste informazioni proporzionate alla verifica.</p>
-            <p>L’utente ha inoltre il diritto di proporre reclamo al <a href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer">Garante per la protezione dei dati personali</a> o all’autorità di controllo competente del proprio luogo di residenza, lavoro o della presunta violazione.</p>
+            <p>L’utente ha inoltre il diritto di proporre reclamo al <a class="inline-link" href="https://www.garanteprivacy.it" target="_blank" rel="noopener noreferrer"><span>Garante per la protezione dei dati personali</span><ExternalLink size={14} aria-hidden="true" /><span class="sr-only"> (si apre in una nuova scheda)</span></a> o all’autorità di controllo competente del proprio luogo di residenza, lavoro o della presunta violazione.</p>
           </section>
 
           <section id="conferimento">

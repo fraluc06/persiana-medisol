@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
+import { ArrowRight, ArrowUpRight, ExternalLink, Mail, X } from '@lucide/astro';
 import logo from '../assets/medisol-logo.png';
+import Icon from './Icon.astro';
 
 const sectionPrefix = Astro.url.pathname === '/' ? '' : '/';
 const contactHref = `${sectionPrefix}#contatti`;
@@ -35,9 +37,7 @@ const mobileLinks = [
       </a>
       <a class="header-cta" href={`${sectionPrefix}#contatti`}>
         Trova un produttore
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-          <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+        <ArrowRight size={17} aria-hidden="true" />
       </a>
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Apri il menu" data-menu-toggle>
@@ -54,9 +54,7 @@ const mobileLinks = [
         <Image src={logo} alt="Persiana Medisol" width={158} height={34} loading="lazy" />
       </a>
       <button class="mobile-close" type="button" aria-label="Chiudi il menu" data-menu-close>
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M6 6 18 18M18 6 6 18" stroke-linecap="round" />
-        </svg>
+        <X size={20} aria-hidden="true" />
       </button>
     </div>
   </div>
@@ -65,12 +63,20 @@ const mobileLinks = [
     {mobileLinks.map((link, index) => (
       <a href={link.href}><span>0{index + 1}</span>{link.label}</a>
     ))}
-    <a class="mobile-partner" href={`${sectionPrefix}#contatti`}>Trova un produttore <span aria-hidden="true">↗</span></a>
-    <a class="mobile-partner mobile-partner--secondary" href={contactHref}>Diventa partner <span aria-hidden="true">↗</span></a>
+    <a class="mobile-partner" href={`${sectionPrefix}#contatti`}>Trova un produttore <ArrowUpRight size={18} aria-hidden="true" /></a>
+    <a class="mobile-partner mobile-partner--secondary" href={contactHref}>Diventa partner <ArrowUpRight size={18} aria-hidden="true" /></a>
     <div class="mobile-contact">
       <span>Vuoi parlare con noi?</span>
-      <a href="https://wa.me/393392119790" target="_blank" rel="noopener noreferrer">Scrivici su WhatsApp</a>
-      <a href="mailto:info@medisol.it">info@medisol.it</a>
+      <a class="inline-link" href="https://wa.me/393392119790" target="_blank" rel="noopener noreferrer">
+        <Icon name="whatsapp" size={16} />
+        <span>Scrivici su WhatsApp</span>
+        <ExternalLink size={14} aria-hidden="true" />
+        <span class="sr-only"> (si apre in una nuova scheda)</span>
+      </a>
+      <a class="inline-link" href="mailto:info@medisol.it">
+        <Mail size={16} aria-hidden="true" />
+        <span>info@medisol.it</span>
+      </a>
     </div>
   </nav>
 </div>

@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.6",
+    "@lucide/astro": "^1.87.0",
     "astro": "^7.4.4"
   }
 }
