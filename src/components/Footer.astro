@@ -57,8 +57,9 @@ const contactHref = `${sectionPrefix}#contatti`;
 <style>
   .site-footer {
     padding-block: 70px 24px;
-    color: #c2d4e2;
-    background: var(--blue-deep);
+    color: var(--muted);
+    background: var(--surface);
+    border-top: 1px solid var(--line);
   }
 
   .footer-main {
@@ -70,8 +71,8 @@ const contactHref = `${sectionPrefix}#contatti`;
 
   .footer-logo {
     display: inline-flex;
-    padding: 13px 18px;
-    background: var(--white);
+    padding: 0;
+    background: transparent;
   }
 
   .footer-logo img {
@@ -85,16 +86,21 @@ const contactHref = `${sectionPrefix}#contatti`;
     line-height: 1.75;
   }
 
+  .footer-brand p:first-of-type {
+    color: var(--blue-ink);
+    font-weight: 700;
+  }
+
   .footer-brand .footer-address {
     margin-top: 12px;
-    color: #a6bfd3;
+    color: var(--muted);
     font-size: 0.78rem;
   }
 
   .footer-brand .footer-note {
     max-width: 44ch;
     margin-top: 10px;
-    color: #96b3ca;
+    color: var(--muted);
     font-size: 0.75rem;
     line-height: 1.6;
     text-wrap: pretty;
@@ -109,7 +115,7 @@ const contactHref = `${sectionPrefix}#contatti`;
 
   .footer-heading {
     margin: 0 0 12px;
-    color: var(--white);
+    color: var(--blue-ink);
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.13em;
@@ -123,12 +129,12 @@ const contactHref = `${sectionPrefix}#contatti`;
   }
 
   .footer-column a:hover {
-    color: var(--yellow);
+    color: var(--blue);
   }
 
   .footer-column .footer-email,
   .footer-column .footer-phone {
-    color: var(--white);
+    color: var(--blue-ink);
     font-size: 0.94rem;
     font-weight: 700;
   }
@@ -138,7 +144,7 @@ const contactHref = `${sectionPrefix}#contatti`;
     align-items: center;
     gap: 30px;
     padding-top: 24px;
-    border-top: 1px solid rgb(255 255 255 / 12%);
+    border-top: 1px solid var(--line);
     font-size: 0.78rem;
   }
 
@@ -152,12 +158,12 @@ const contactHref = `${sectionPrefix}#contatti`;
     gap: 8px;
     margin-left: auto;
     padding-block: 6px;
-    color: var(--white);
+    color: var(--blue-ink);
     font-weight: 700;
   }
 
   .footer-bottom a .footer-top-icon {
-    color: var(--yellow);
+    color: var(--blue);
   }
 
   @media (max-width: 1050px) {

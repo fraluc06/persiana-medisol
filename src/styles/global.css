@@ -12,6 +12,9 @@
   --ink: #102638;
   --muted: #4a5560;
   --line: #dce5ec;
+  --line-strong: #c2d1de;
+  --on-dark: #d6e4f0;
+  --on-dark-muted: #b7cfe5;
   --surface: #f5f8fa;
   --page: #ffffff;
   --card: #ffffff;
@@ -61,8 +64,8 @@ html.menu-open {
 }
 
 ::selection {
-  color: var(--blue-deep);
-  background: var(--yellow);
+  color: var(--white);
+  background: var(--blue);
 }
 
 img,
@@ -129,17 +132,16 @@ a:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 3px solid var(--blue);
-  outline-offset: 4px;
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
 }
 
 .technical-section :focus-visible,
 .contact-section :focus-visible,
-.site-footer :focus-visible,
 .mobile-menu :focus-visible,
 .showcase-stage :focus-visible {
-  outline: 3px solid var(--yellow);
-  outline-offset: 4px;
+  outline: 2px solid var(--yellow);
+  outline-offset: 2px;
 }
 
 h1, h2, h3, h4 {
@@ -260,7 +262,7 @@ p, li {
 }
 
 .button--yellow:hover {
-  background: #fbfc4f;
+  background: var(--yellow-soft);
 }
 
 .button--light {
