@@ -7,6 +7,9 @@ const menu = /** @type {HTMLElement | null} */ (
 const closeBtn = /** @type {HTMLButtonElement | null} */ (
   document.querySelector('[data-menu-close]')
 );
+const inertTargets = Array.from(
+  document.querySelectorAll('main, footer, [data-back-to-top]'),
+).filter((el) => el instanceof HTMLElement);
 
 if (toggle && menu) {
   const getFocusable = () =>
@@ -19,6 +22,9 @@ if (toggle && menu) {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Chiudi il menu' : 'Apri il menu');
     menu.setAttribute('aria-hidden', String(!open));
+    inertTargets.forEach((el) => {
+      el.inert = open;
+    });
     document.documentElement.classList.toggle('menu-open', open);
     toggle.classList.toggle('is-open', open);
     menu.classList.toggle('is-open', open);
