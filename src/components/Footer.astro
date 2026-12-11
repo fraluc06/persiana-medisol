@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowUp, ExternalLink, Mail } from '@lucide/astro';
+import { ArrowUp, Copy, ExternalLink, Mail } from '@lucide/astro';
 import logo from '../assets/medisol-logo.svg';
 import Icon from './Icon.astro';
 
@@ -31,10 +31,17 @@ const contactHref = `${sectionPrefix}#contatti`;
 
       <div class="footer-column">
         <p class="footer-heading">Contatti diretti</p>
-        <a class="footer-email inline-link" href="mailto:info@medisol.it">
-          <Mail size={15} aria-hidden="true" />
-          <span>info@medisol.it</span>
-        </a>
+        <div class="footer-email-row">
+          <a class="footer-email inline-link" href="mailto:info@medisol.it">
+            <Mail size={15} aria-hidden="true" />
+            <span>info@medisol.it</span>
+          </a>
+          <button type="button" class="footer-copy-btn" data-footer-copy="info@medisol.it">
+            <Copy size={13} aria-hidden="true" />
+            <span data-footer-copy-label>Copia email</span>
+          </button>
+          <span class="footer-copy-feedback" role="status" aria-live="polite" data-footer-copy-feedback></span>
+        </div>
         <a class="inline-link" href="https://wa.me/393392119790" target="_blank" rel="noopener noreferrer">
           <Icon name="whatsapp" size={14} />
           <span>Scrivici su WhatsApp</span>
@@ -53,6 +60,29 @@ const contactHref = `${sectionPrefix}#contatti`;
     </div>
   </div>
 </footer>
+
+<script is:inline>
+  document.querySelectorAll('[data-footer-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const email = btn.getAttribute('data-footer-copy');
+      if (!email) return;
+      const row = btn.closest('.footer-email-row');
+      const feedback = row?.querySelector('[data-footer-copy-feedback]');
+      const label = btn.querySelector('[data-footer-copy-label]');
+      try {
+        await navigator.clipboard.writeText(email);
+        if (label) label.textContent = 'Copiato';
+        if (feedback) feedback.textContent = 'Indirizzo copiato negli appunti.';
+        setTimeout(() => {
+          if (label) label.textContent = 'Copia email';
+          if (feedback) feedback.textContent = '';
+        }, 2200);
+      } catch {
+        if (feedback) feedback.textContent = `Copia manualmente: ${email}`;
+      }
+    });
+  });
+</script>
 
 <style>
   .site-footer {
@@ -137,6 +167,51 @@ const contactHref = `${sectionPrefix}#contatti`;
     color: var(--blue-ink);
     font-size: 0.94rem;
     font-weight: 700;
+  }
+
+  .footer-email-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.65rem;
+  }
+
+  .footer-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    min-height: 36px;
+    padding: 0.35rem 0.7rem;
+    font-family: var(--font);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--blue-ink);
+    background: #ffffff;
+    border: 1px solid var(--line-strong);
+    cursor: pointer;
+    transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+  }
+
+  @media (pointer: coarse) {
+    .footer-copy-btn {
+      min-height: 44px;
+    }
+  }
+
+  .footer-copy-btn:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+    background: var(--blue-soft);
+  }
+
+  .footer-copy-feedback {
+    flex-basis: 100%;
+    font-size: 0.75rem;
+    color: var(--blue);
+  }
+
+  .footer-copy-feedback:empty {
+    display: none;
   }
 
   .footer-bottom {
