@@ -76,7 +76,7 @@ const showcaseSlides = [
     alt: 'Persiana Medisol illuminata di notte da faretti architettonici e lanterna',
     title: 'Eleganza architettonica anche di notte',
     caption: 'Alla luce calda dei faretti serali, il profilo Medisol rifinisce la facciata e custodisce il vostro riposo.',
-    specSummary: 'Versione con lamelle orientabili· Massimo oscuramento e privacy',
+    specSummary: 'Versione con lamelle orientabili · Massimo oscuramento e privacy',
     position: 'center center',
   },
   {
@@ -170,7 +170,7 @@ const audiences = [
     subtitle: 'Privati e proprietari di casa',
     text: 'Alta resistenza al vento, lunga durata con l’installazione affidata a un produttore autorizzato Medisol vicino a te.',
     cta: 'Trova un produttore vicino',
-    href: '#contatti',
+    href: '#contatti-privati',
     icon: 'home',
   },
   {
@@ -178,7 +178,7 @@ const audiences = [
     subtitle: 'Produttori partner',
     text: 'Profilati estrusi certificati verniciati QUALICOAT, compatibilità con gli accessori più diffusi e supporto tecnico-commerciale dedicato.',
     cta: 'Diventa produttore autorizzato',
-    href: '#contatti',
+    href: '#contatti-partner',
     icon: 'tool',
   },
   {
@@ -186,7 +186,7 @@ const audiences = [
     subtitle: 'Architetti, interior designer e costruttori',
     text: 'Vasta gamma di telai, lamelle su cava 25 mm e verniciature RAL o tinto legno per integrare ogni facciata con coerenza.',
     cta: 'Richiedi supporto tecnico',
-    href: '#contatti',
+    href: '#contatti-privati',
     icon: 'compass',
   },
 ];
@@ -210,11 +210,11 @@ const audiences = [
           </h1>
           <p class="hero-lead">Progettiamo profili in alluminio per persiane che uniscono resistenza al vento, durata ed eleganza in ogni contesto abitativo.</p>
           <div class="hero-actions">
-            <a class="button button--primary" href="#contatti">
+            <a class="button button--primary" href="#contatti-privati">
               Trova un produttore
               <ArrowRight size={18} aria-hidden="true" />
             </a>
-            <a class="button button--outline" href="#contatti">
+            <a class="button button--outline" href="#contatti-partner">
               Diventa partner
             </a>
           </div>
@@ -389,7 +389,7 @@ const audiences = [
             <div class="process-body">
               <div class="process-body-head">
                 <h3>Realizzazione in conformità dai serramentisti</h3>
-                <span class="process-tag">Normativa CE ·</span>
+                <span class="process-tag">Normativa CE · Classe 6</span>
               </div>
               <p>I nostri partner assemblano le persiane secondo rigidi standard costruttivi, con verifiche tecniche e test prestazionali in conformità alla normativa CE sulle chiusure oscuranti.</p>
             </div>
@@ -450,7 +450,7 @@ const audiences = [
         </div>
 
         <div class="contact-paths" data-reveal>
-          <div class="contact-path">
+          <div class="contact-path" id="contatti-privati">
             <h3>Per la tua casa e i progetti</h3>
             <p>Scrivici comune, provincia e tipo di intervento (o progetto architettonico): ti mettiamo in contatto con il produttore autorizzato Medisol più vicino.</p>
             <a
@@ -462,7 +462,7 @@ const audiences = [
             </a>
           </div>
 
-          <div class="contact-path contact-path--partner">
+          <div class="contact-path contact-path--partner" id="contatti-partner">
             <h3>Per serramentisti — diventa partner</h3>
             <p>Indicaci azienda e provincia: verifichiamo la copertura di zona e condividiamo catalogo profili certificati CE/QUALICOAT, accessori compatibili e condizioni di fornitura.</p>
             <a
@@ -497,12 +497,19 @@ const audiences = [
 
           <div class="contact-direct-item">
             <span class="direct-label">WhatsApp</span>
-            <a class="direct-value inline-link" href="https://wa.me/393392119790" target="_blank" rel="noopener noreferrer">
+            <a
+              class="direct-value inline-link"
+              href="https://wa.me/393392119790"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp (+39) 339 2119790 — solo messaggi, si apre in una nuova scheda"
+            >
               <Icon name="whatsapp" size={16} />
-              <span>Scrivici su WhatsApp</span>
+              <span class="tabular">(+39) 339 2119790</span>
               <ExternalLink size={14} aria-hidden="true" />
               <span class="sr-only"> (si apre in una nuova scheda)</span>
             </a>
+            <span class="direct-note">solo messaggi (WhatsApp / Telegram)</span>
           </div>
 
           <div class="contact-direct-item">
@@ -784,7 +791,7 @@ const audiences = [
           }
           document.body.removeChild(tempInput);
         }
-        if (copyLabel) copyLabel.textContent = copied ? 'Copiata!' : 'Copia email';
+        if (copyLabel) copyLabel.textContent = copied ? 'Copiata!' : 'Copia indirizzo email';
         if (copyFeedback) {
           copyFeedback.textContent = copied
             ? `Indirizzo copiato negli appunti: ${email}`
@@ -792,7 +799,7 @@ const audiences = [
         }
         if (copyTimeout) window.clearTimeout(copyTimeout);
         copyTimeout = window.setTimeout(() => {
-          if (copyLabel) copyLabel.textContent = 'Copia email';
+          if (copyLabel) copyLabel.textContent = 'Copia indirizzo email';
           if (copyFeedback && copied) copyFeedback.textContent = '';
         }, 3600);
       });
@@ -1573,11 +1580,17 @@ const audiences = [
   }
 
   .contact-path {
+    scroll-margin-top: 110px;
     display: flex;
     flex-direction: column;
     padding: clamp(26px, 3.2vw, 38px);
     border: 1px solid rgb(255 255 255 / 22%);
     background: rgb(6 46 80 / 56%);
+  }
+
+  .contact-path:target {
+    border-color: var(--yellow);
+    background: rgb(6 46 80 / 88%);
   }
 
   .contact-path--partner {
@@ -1676,9 +1689,15 @@ const audiences = [
     line-height: 1.5;
   }
 
+  .direct-note {
+    color: var(--on-dark-muted);
+    font-size: 0.78rem;
+    line-height: 1.4;
+  }
+
   .copy-email-btn {
     display: inline-flex;
-    min-height: 38px;
+    min-height: 44px;
     align-items: center;
     gap: 7px;
     padding: 6px 12px;

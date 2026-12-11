@@ -5,7 +5,8 @@ import logo from '../assets/medisol-logo.svg';
 import Icon from './Icon.astro';
 
 const sectionPrefix = Astro.url.pathname === '/' ? '' : '/';
-const contactHref = `${sectionPrefix}#contatti`;
+const privateHref = `${sectionPrefix}#contatti-privati`;
+const partnerHref = `${sectionPrefix}#contatti-partner`;
 
 const desktopLinks = [
   { href: `${sectionPrefix}#contesti`, label: 'Contesti' },
@@ -32,10 +33,10 @@ const mobileLinks = [
     </nav>
 
     <div class="header-actions">
-      <a class="header-cta header-cta--secondary" href={contactHref}>
+      <a class="header-cta header-cta--secondary" href={partnerHref}>
         Diventa partner
       </a>
-      <a class="header-cta" href={`${sectionPrefix}#contatti`}>
+      <a class="header-cta" href={privateHref}>
         Trova un produttore
         <ArrowRight size={17} aria-hidden="true" />
       </a>
@@ -63,13 +64,13 @@ const mobileLinks = [
     {mobileLinks.map((link, index) => (
       <a href={link.href}><span>0{index + 1}</span>{link.label}</a>
     ))}
-    <a class="mobile-partner" href={`${sectionPrefix}#contatti`}>Trova un produttore <ArrowUpRight size={18} aria-hidden="true" /></a>
-    <a class="mobile-partner mobile-partner--secondary" href={contactHref}>Diventa partner <ArrowUpRight size={18} aria-hidden="true" /></a>
+    <a class="mobile-partner" href={privateHref}>Trova un produttore <ArrowUpRight size={18} aria-hidden="true" /></a>
+    <a class="mobile-partner mobile-partner--secondary" href={partnerHref}>Diventa partner <ArrowUpRight size={18} aria-hidden="true" /></a>
     <div class="mobile-contact">
       <span>Vuoi parlare con noi?</span>
       <a class="inline-link" href="https://wa.me/393392119790" target="_blank" rel="noopener noreferrer">
         <Icon name="whatsapp" size={16} />
-        <span>Scrivici su WhatsApp</span>
+        <span class="tabular">WhatsApp (+39) 339 2119790 · solo messaggi</span>
         <ExternalLink size={14} aria-hidden="true" />
         <span class="sr-only"> (si apre in una nuova scheda)</span>
       </a>
