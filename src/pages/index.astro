@@ -164,6 +164,8 @@ const locationGroups = [
   { label: 'Contesti', indices: [6, 7, 8] },
 ];
 
+const yearsStep = Math.floor((new Date().getFullYear() - 1980) / 5) * 5;
+
 const audiences = [
   {
     title: 'Nuove costruzioni e ristrutturazioni',
@@ -332,7 +334,7 @@ const audiences = [
     <section class="proof-bar" aria-label="I punti di forza Medisol">
       <div class="container proof-grid">
         <div class="proof-item">
-          <strong data-countup="45">45<span>+</span></strong>
+          <strong data-countup={yearsStep}>{yearsStep}<span>+</span></strong>
           <p>Anni nel settore<br />dell’alluminio</p>
         </div>
         <div class="proof-item">
