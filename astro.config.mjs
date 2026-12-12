@@ -5,7 +5,6 @@ export default defineConfig({
   site: 'https://persiana.medisol.it',
   output: 'static',
   build: {
-    format: 'directory',
     inlineStylesheets: 'always',
   },
   image: {
