@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import {
   ArrowRight,
   ChevronLeft,
@@ -164,6 +164,31 @@ const locationGroups = [
   { label: 'Contesti', indices: [6, 7, 8] },
 ];
 
+/**
+ * The carousel stacks every slide in the same box (position: absolute), so the
+ * browser would treat all of them as in-viewport and fetch all 9 images at once
+ * (~1.5 MB). Pre-generate the optimized sources here and let the carousel script
+ * attach them only to the slide it is about to show.
+ */
+const showcaseMedia = await Promise.all(
+  showcaseSlides.map(async (slide) => {
+    const portrait = slide.orientation === 'portrait';
+    const optimized = await getImage({
+      src: slide.image,
+      widths: portrait ? [480, 720, 1024] : [640, 960, 1280, 1536],
+      format: 'webp',
+      quality: 76,
+    });
+    return {
+      src: optimized.src,
+      srcset: optimized.srcSet.attribute,
+      sizes: portrait ? '(max-width: 700px) 92vw, 400px' : '(max-width: 1024px) 94vw, 760px',
+      width: optimized.attributes.width,
+      height: optimized.attributes.height,
+    };
+  }),
+);
+
 const yearsStep = Math.floor((new Date().getFullYear() - 1980) / 5) * 5;
 
 const audiences = [
@@ -244,17 +269,31 @@ const audiences = [
                 data-spec={slide.specSummary}
               >
                 <div class="showcase-media">
-                  <Image
-                    src={slide.image}
-                    alt={slide.alt}
-                    widths={slide.orientation === 'portrait' ? [480, 720, 1024] : [640, 960, 1280, 1536]}
-                    sizes={slide.orientation === 'portrait' ? '(max-width: 700px) 92vw, 400px' : '(max-width: 1024px) 94vw, 760px'}
-                    format="webp"
-                    quality={88}
-                    loading={index < 2 ? 'eager' : 'lazy'}
-                    fetchpriority={index === 0 ? 'high' : 'auto'}
-                    style={`object-position: ${slide.position};`}
-                  />
+                  {index === 0 ? (
+                    <img
+                      src={showcaseMedia[0].src}
+                      srcset={showcaseMedia[0].srcset}
+                      sizes={showcaseMedia[0].sizes}
+                      width={showcaseMedia[0].width}
+                      height={showcaseMedia[0].height}
+                      alt={slide.alt}
+                      loading="eager"
+                      fetchpriority="high"
+                      decoding="async"
+                      style={`object-position: ${slide.position};`}
+                    />
+                  ) : (
+                    <img
+                      data-src={showcaseMedia[index].src}
+                      data-srcset={showcaseMedia[index].srcset}
+                      sizes={showcaseMedia[index].sizes}
+                      width={showcaseMedia[index].width}
+                      height={showcaseMedia[index].height}
+                      alt={slide.alt}
+                      decoding="async"
+                      style={`object-position: ${slide.position};`}
+                    />
+                  )}
                 </div>
                 {slide.orientation === 'portrait' && slide.specs && (
                   <div class="showcase-plate">
@@ -599,6 +638,29 @@ const audiences = [
       const formatNum = (n) => String(n).padStart(2, '0');
       const isPaused = () => userPaused || hoverPaused || focusPaused;
 
+      // Slides other than the first ship without a src so the browser does not
+      // download the whole gallery up front. Attach the optimized sources right
+      // before a slide is shown, and warm the next one once the current has settled.
+      const hydrateSlide = (index) => {
+        const img = slides[index]?.querySelector('img[data-src]');
+        if (!img) return;
+        const srcset = img.getAttribute('data-srcset');
+        const src = img.getAttribute('data-src');
+        img.removeAttribute('data-src');
+        img.removeAttribute('data-srcset');
+        if (srcset) img.setAttribute('srcset', srcset);
+        if (src) img.setAttribute('src', src);
+      };
+
+      let prefetchTimer = null;
+      const hydrateAroundCurrent = () => {
+        hydrateSlide(current);
+        if (prefetchTimer !== null) window.clearTimeout(prefetchTimer);
+        prefetchTimer = window.setTimeout(() => {
+          hydrateSlide((current + 1) % slides.length);
+        }, 2500);
+      };
+
       const resetProgressAnimation = () => {
         if (!progressBar) return;
         progressBar.classList.remove('is-running');
@@ -630,6 +692,7 @@ const audiences = [
       const goTo = (index, { restart = true, announce = true } = {}) => {
         current = (index + slides.length) % slides.length;
         const activeSlide = slides[current];
+        hydrateAroundCurrent();
 
         slides.forEach((slide, idx) => {
           const isActive = idx === current;

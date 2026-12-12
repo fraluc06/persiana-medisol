@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://persiana.medisol.it/sitemap-index.xml
