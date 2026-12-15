@@ -35,6 +35,7 @@ const items = [
     title: 'Solidità e durata',
     shortTitle: 'Classe 6 · CE',
     image: solidita,
+    wideImage: true,
     imageAlt: 'Persiana Medisol bianco traffico sotto pioggia battente',
     description: 'Profilati in alluminio ad alta rigidità testati in conformità CE fino alla Classe 6 di resistenza al vento. Proteggono da urti, intemperie e usura senza richiedere manutenzione periodica come il legno.',
     tags: ['Resistenza al vento', 'Conformità normativa CE', 'Bassa manutenzione nel tempo'],
@@ -75,7 +76,7 @@ const items = [
   <div class="tab-panels">
     {items.map((item, index) => (
       <article
-        class="technical-panel"
+        class:list={['technical-panel', item.wideImage && 'technical-panel--wide-image']}
         id={`panel-${index}`}
         role="tabpanel"
         aria-labelledby={`tab-${index}`}
@@ -413,6 +414,64 @@ const items = [
     .spec-list > div {
       grid-template-columns: 1fr;
       gap: 3px;
+    }
+  }
+
+  /* Bianco traffico (1145×621 landscape) in the tall image column:
+     object-fit: cover alone showed only the centre ~45% of the shutter.
+     Give this panel alone a wider, shorter image box so ~70% shows,
+     hinges included, instead of zooming on the middle panels. */
+  .technical-panel--wide-image:not([hidden]) {
+    grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.85fr);
+  }
+
+  .technical-panel--wide-image .panel-image img {
+    min-height: 430px;
+    object-position: 55% 50%;
+  }
+
+  .technical-panel--wide-image .panel-copy {
+    padding: 40px 38px;
+  }
+
+  @media (max-width: 1100px) {
+    .technical-panel--wide-image:not([hidden]) {
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
+    }
+
+    .technical-panel--wide-image .panel-image img {
+      min-height: 400px;
+    }
+
+    .technical-panel--wide-image .panel-copy {
+      padding: 36px 30px;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .technical-panel--wide-image:not([hidden]) {
+      grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.9fr);
+    }
+
+    .technical-panel--wide-image .panel-image img {
+      min-height: 400px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .technical-panel--wide-image:not([hidden]) {
+      grid-template-columns: 1fr;
+    }
+
+    .technical-panel--wide-image .panel-image img {
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 1145 / 621;
+      object-position: 50% 50%;
+    }
+
+    .technical-panel--wide-image .panel-copy {
+      padding: 28px 22px;
     }
   }
 </style>
