@@ -16,7 +16,7 @@ import facciataBalcone from '../assets/facciata-italiana-balcone.png';
 import finestraFiori from '../assets/finestra-fiori-campagna.png';
 import finestraBlu from '../assets/finestra-blu-bouganville.png';
 
-export const CONFIGURATIONS = [
+const CONFIGURATIONS = [
   {
     label: '71795 · Ala larga',
     title: 'Telaio ala larga e anta arrotondata 71795',

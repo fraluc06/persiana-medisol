@@ -21,17 +21,9 @@
   --white: #ffffff;
   --header-bg: rgb(255 255 255 / 90%);
   --hero-bg: linear-gradient(135deg, #ffffff 0%, #ffffff 56%, #f2f7fb 100%);
-  --input-bg: #fafcfd;
-  --glass-card: rgb(255 255 255 / 94%);
-  --glass-border: rgb(255 255 255 / 70%);
   --nav-muted: #3b5060;
   --logo-bg: transparent;
   --logo-padding: 0;
-  --radius-sm: 0px;
-  --radius-md: 0px;
-  --radius-lg: 0px;
-  --shadow-sm: none;
-  --shadow-lg: none;
   --container: 1240px;
   --font: 'Manrope Variable', 'Avenir Next', 'Segoe UI', sans-serif;
 }

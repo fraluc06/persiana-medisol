@@ -11,6 +11,12 @@ document.querySelectorAll('[data-technical-tabs]').forEach((component) => {
    * @param {boolean} [moveFocus=false]
    */
   const activateTab = (activeTab, moveFocus = false) => {
+    const nextIndex = tabs.indexOf(activeTab);
+    const previousIndex = tabs.findIndex((tab) => tab.getAttribute('aria-selected') === 'true');
+    if (previousIndex !== -1 && previousIndex !== nextIndex) {
+      /** @type {HTMLElement} */ (component).dataset.direction =
+        nextIndex > previousIndex ? 'forward' : 'backward';
+    }
     tabs.forEach((tab, index) => {
       const active = tab === activeTab;
       tab.setAttribute('aria-selected', String(active));
