@@ -1,0 +1,243 @@
+---
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const quickLinks = [
+  {
+    href: '/#persiana',
+    title: 'La persiana',
+    description: 'Materiali, lamelle su cava 25 mm e configurazioni dei profili.',
+  },
+  {
+    href: '/#processo',
+    title: 'Il processo',
+    description: 'Dal profilo estruso QUALICOAT fino alla posa certificata.',
+  },
+  {
+    href: '/#contatti-privati',
+    title: 'Trova un produttore',
+    description: 'Richiedi informazioni per la tua casa o per un progetto.',
+  },
+  {
+    href: '/#contatti-partner',
+    title: 'Diventa partner',
+    description: 'Candidati come serramentista autorizzato Medisol.',
+  },
+];
+---
+
+<BaseLayout
+  title="Pagina non trovata (404) | Persiana Medisol"
+  description="La pagina richiesta non è disponibile. Torna alla home di Persiana Medisol o raggiungi le sezioni principali."
+  noindex={true}
+>
+  <div id="top"></div>
+  <Header />
+
+  <main id="contenuto">
+    <section class="not-found-section" aria-labelledby="not-found-title">
+      <div class="container not-found-grid">
+        <div class="not-found-copy">
+          <div class="not-found-code" aria-hidden="true">404</div>
+          <h1 id="not-found-title">Questa pagina non è disponibile.</h1>
+          <p class="not-found-lead">
+            L’indirizzo potrebbe essere stato spostato o digitato in modo errato. Torna alla pagina principale oppure scegli una delle sezioni qui accanto.
+          </p>
+          <div class="not-found-actions">
+            <a class="button button--primary" href="/">
+              <ArrowLeft size={18} aria-hidden="true" />
+              Torna alla home
+            </a>
+            <a class="button button--outline" href="/#contatti">
+              Vai ai contatti
+              <ArrowRight size={18} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+
+        <nav class="not-found-links" aria-label="Sezioni principali del sito">
+          <span class="not-found-links-label">Oppure riparti da qui</span>
+          <ul>
+            {quickLinks.map((item) => (
+              <li>
+                <a class="not-found-link" href={item.href}>
+                  <span>
+                    <strong>{item.title}</strong>
+                    <small>{item.description}</small>
+                  </span>
+                  <ArrowRight size={17} aria-hidden="true" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</BaseLayout>
+
+<style>
+  .not-found-section {
+    padding-block: clamp(56px, 8vw, 108px);
+    background: var(--hero-bg);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .not-found-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(36px, 5vw, 72px);
+    align-items: start;
+  }
+
+  .not-found-code {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    color: var(--blue);
+    font-size: clamp(3.4rem, 7vw, 5.25rem);
+    font-weight: 780;
+    letter-spacing: -0.05em;
+    line-height: 0.9;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .not-found-code::after {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 44px;
+    height: 4px;
+    background: var(--yellow);
+    content: '';
+  }
+
+  .not-found-copy h1 {
+    margin: 0 0 18px;
+    color: var(--blue-ink);
+    font-size: clamp(2.1rem, 4vw, 3.2rem);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    max-width: 14ch;
+  }
+
+  .not-found-lead {
+    max-width: 50ch;
+    margin: 0 0 32px;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .not-found-links {
+    padding-top: 8px;
+  }
+
+  .not-found-links-label {
+    display: block;
+    margin-bottom: 14px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .not-found-links ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .not-found-links li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .not-found-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 68px;
+    padding: 16px 4px;
+    transition: background-color 180ms ease, padding-inline 180ms ease;
+  }
+
+  .not-found-link span {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .not-found-link strong {
+    color: var(--blue-ink);
+    font-size: 0.96rem;
+    font-weight: 740;
+  }
+
+  .not-found-link small {
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.45;
+  }
+
+  .not-found-link svg {
+    flex-shrink: 0;
+    color: var(--blue);
+    transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .not-found-link:hover {
+    background: var(--surface);
+    padding-inline: 12px;
+  }
+
+  .not-found-link:hover svg {
+    transform: translateX(4px);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .not-found-link,
+    .not-found-link svg {
+      transition: none;
+    }
+
+    .not-found-link:hover svg {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .not-found-grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .not-found-copy h1 {
+      max-width: none;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .not-found-actions {
+      flex-direction: column;
+    }
+
+    .not-found-actions .button {
+      width: 100%;
+    }
+  }
+</style>
