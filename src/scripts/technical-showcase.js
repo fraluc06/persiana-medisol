@@ -34,4 +34,39 @@ document.querySelectorAll('[data-technical-tabs]').forEach((component) => {
       }
     });
   });
+
+  /* Panel 05 (tagli): the thumbnail buttons in the copy column swap the
+     drawing, title, description and specs of the selected profile. */
+  const pad = (/** @type {number} */ n) => String(n).padStart(2, '0');
+
+  component.querySelectorAll('.technical-panel--profiles').forEach((panel) => {
+    const thumbs = Array.from(panel.querySelectorAll('[data-profile-thumb]'));
+    const images = Array.from(panel.querySelectorAll('[data-profile-image]'));
+    const copies = Array.from(panel.querySelectorAll('[data-profile-copy]'));
+    const counter = panel.querySelector('[data-profile-counter]');
+
+    if (thumbs.length < 2 || images.length !== thumbs.length || copies.length !== thumbs.length) return;
+
+    /** @param {number} index */
+    const showProfile = (index) => {
+      images.forEach((el, i) => {
+        /** @type {HTMLElement} */ (el).hidden = i !== index;
+      });
+      copies.forEach((el, i) => {
+        /** @type {HTMLElement} */ (el).hidden = i !== index;
+      });
+      thumbs.forEach((thumb, i) => {
+        const active = i === index;
+        thumb.classList.toggle('is-active', active);
+        thumb.setAttribute('aria-pressed', String(active));
+      });
+      if (counter) counter.textContent = `${pad(index + 1)} / ${pad(images.length)}`;
+    };
+
+    thumbs.forEach((thumb, index) => {
+      thumb.addEventListener('click', () => showProfile(index));
+    });
+
+    showProfile(0);
+  });
 });

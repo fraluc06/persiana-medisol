@@ -1,54 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowRight, Check } from '@lucide/astro';
-import schedaTecnica from '../assets/scheda-tecnica.jpg';
-import lamelle from '../assets/lavorazioni-lamelle.jpg';
-import solidita from '../assets/bianco-traffico.jpg';
-import finiture from '../assets/verde-muschio.jpg';
-
-const items = [
-  {
-    title: 'Scheda tecnica',
-    shortTitle: 'Il sistema',
-    image: schedaTecnica,
-    imageAlt: 'Persiana Medisol con finitura tinto legno',
-    description: 'Un sistema completo di profili estrusi in alluminio, progettato per adattarsi a telai, stili architettonici ed esigenze di posa differenti.',
-    tags: [],
-    specs: [
-      { label: 'Telai', value: 'Ad Elle, Ala Stretta, Larga, Liscio, Scorniciato, Arrotondato' },
-      { label: 'Anta', value: 'Dritta o arrotondata con scorniciature' },
-      { label: 'Lamelle', value: 'Stessa cava 25mm: Fisse o orientabili' },
-      { label: 'Accessori', value: 'Compatibili dei marchi commerciali più diffusi del settore' },
-      { label: 'Verniciatura', value: 'Trattamento marino, RAL lucidi/opachi, tinto legno e gotici' },
-      { label: 'Resistenza vento', value: 'Classe 6 (certificabile dal costruttore del prodotto finito)' },
-    ],
-  },
-  {
-    title: 'Distanziamento lamelle',
-    shortTitle: 'Cava 25 mm',
-    image: lamelle,
-    imageAlt: 'Persiana Medisol con dettaglio lamelle inclinate su cava 25 mm',
-    description: 'Le lamelle fisse Medisol, inserite su cava 25 mm, offrono un’inclinazione maggiore rispetto ai prodotti comuni con cava 36 mm: migliorano oscuramento e privacy e riducono gli schizzi di pioggia sui vetri interni.',
-    tags: ['Cava 25 mm vs 36 mm', 'Maggiore oscuramento e privacy', 'Meno schizzi di pioggia sulle finestre'],
-  },
-  {
-    title: 'Solidità e durata',
-    shortTitle: 'Classe 6 · CE',
-    image: solidita,
-    wideImage: true,
-    imageAlt: 'Persiana Medisol bianco traffico sotto pioggia battente',
-    description: 'Profilati in alluminio ad alta rigidità testati in conformità CE fino alla Classe 6 di resistenza al vento. Proteggono da urti, intemperie e usura senza richiedere manutenzione periodica come il legno.',
-    tags: ['Resistenza al vento', 'Conformità normativa CE', 'Bassa manutenzione nel tempo'],
-  },
-  {
-    title: 'Finiture e colori',
-    shortTitle: 'QUALICOAT',
-    image: finiture,
-    imageAlt: 'Persiana Medisol in finitura verde muschio certificata QUALICOAT',
-    description: 'Verniciature certificate secondo lo standard europeo QUALICOAT, disponibili con trattamento marino per zone costiere, tinte RAL lucide o opache, finiture gotiche ed effetto legno ad alta definizione.',
-    tags: ['Certificazione QUALICOAT', 'Trattamento marino per clima costiero', 'RAL, tinto legno e gotici'],
-  },
-];
+import { ArrowRight, Check, DraftingCompass } from '@lucide/astro';
+import { TECHNICAL_SHOWCASE as items } from '../data/medisol.js';
 ---
 
 <div class="technical-explorer" data-technical-tabs>
@@ -76,7 +29,7 @@ const items = [
   <div class="tab-panels">
     {items.map((item, index) => (
       <article
-        class:list={['technical-panel', item.wideImage && 'technical-panel--wide-image']}
+        class:list={['technical-panel', item.wideImage && 'technical-panel--wide-image', item.drawingImage && 'technical-panel--drawing-image', item.profiles && 'technical-panel--profiles']}
         id={`panel-${index}`}
         role="tabpanel"
         aria-labelledby={`tab-${index}`}
@@ -84,38 +37,136 @@ const items = [
         hidden={index !== 0}
       >
         <div class="panel-image">
-          <Image
-            src={item.image}
-            alt={item.imageAlt}
-            widths={[480, 720, 960]}
-            sizes="(max-width: 960px) 90vw, 38vw"
-            format="webp"
-            quality={80}
-            loading="lazy"
-          />
-          <span class="image-index">0{index + 1} / 0{items.length}</span>
+          {item.profiles ? (
+            item.profiles.map((profile, profileIndex) => (
+              <div class="profile-variant-image" data-profile-image hidden={profileIndex !== 0}>
+                {profile.image ? (
+                  profile.image.format === 'svg' ? (
+                    <img
+                      src={profile.image.src}
+                      alt={profile.imageAlt}
+                      width={profile.image.width}
+                      height={profile.image.height}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <Image
+                      src={profile.image}
+                      alt={profile.imageAlt}
+                      widths={[480, 720, 960]}
+                      sizes="(max-width: 960px) 90vw, 38vw"
+                      format="webp"
+                      quality={80}
+                      loading="lazy"
+                    />
+                  )
+                ) : (
+                  <div class="profile-placeholder" aria-hidden="true">
+                    <DraftingCompass size={44} stroke-width={1.25} />
+                    <strong>Disegno da inserire</strong>
+                    <span>{profile.label}</span>
+                  </div>
+                )}
+              </div>
+            ))
+          ) : (
+            <Image
+              src={item.image}
+              alt={item.imageAlt}
+              widths={[480, 720, 960]}
+              sizes="(max-width: 960px) 90vw, 38vw"
+              format="webp"
+              quality={80}
+              loading="lazy"
+            />
+          )}
+          {item.profiles && (
+            <span class="image-index" data-profile-counter>01 / {String(item.profiles.length).padStart(2, '0')}</span>
+          )}
         </div>
         <div class="panel-copy">
-          <h3>{item.title}</h3>
-          <p>{item.description}</p>
-          {item.specs ? (
-            <dl class="spec-list">
-              {item.specs.map((spec) => (
-                <div>
-                  <dt>{spec.label}</dt>
-                  <dd>{spec.value}</dd>
+          {item.profiles ? (
+            <>
+              {item.profiles.map((profile, profileIndex) => (
+                <div data-profile-copy hidden={profileIndex !== 0}>
+                  <h3>{profile.title}</h3>
+                  <p>{profile.description}</p>
+                  <dl class="spec-list">
+                    {profile.specs.map((spec) => (
+                      <div>
+                        <dt>{spec.label}</dt>
+                        <dd>{spec.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
               ))}
-            </dl>
+              <div class="profile-thumb-list">
+                <span class="profile-thumb-heading">Altre configurazioni</span>
+                {item.profiles.map((profile, profileIndex) => (
+                  <button
+                    type="button"
+                    class:list={['profile-thumb', profileIndex === 0 && 'is-active']}
+                    data-profile-thumb
+                    aria-pressed={profileIndex === 0}
+                    aria-label={`Mostra la configurazione ${profile.label}`}
+                  >
+                    {profile.image ? (
+                      profile.image.format === 'svg' ? (
+                        <img
+                          src={profile.image.src}
+                          alt=""
+                          width={profile.image.width}
+                          height={profile.image.height}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : (
+                        <Image
+                          src={profile.image}
+                          alt=""
+                          widths={[160, 320]}
+                          sizes="96px"
+                          format="webp"
+                          quality={70}
+                          loading="lazy"
+                        />
+                      )
+                    ) : (
+                      <span class="profile-thumb-placeholder" aria-hidden="true">
+                        <DraftingCompass size={26} stroke-width={1.25} />
+                      </span>
+                    )}
+                    <span>{profile.label}</span>
+                  </button>
+                ))}
+              </div>
+            </>
           ) : (
-            <ul class="tag-list">
-              {item.tags.map((tag) => (
-                <li>
-                  <Check size={15} aria-hidden="true" />
-                  {tag}
-                </li>
-              ))}
-            </ul>
+            <>
+              <h3>{item.title}</h3>
+              <p>{item.description}</p>
+              {item.specs ? (
+                <dl class="spec-list">
+                  {item.specs.map((spec) => (
+                    <div>
+                      <dt>{spec.label}</dt>
+                      <dd>{spec.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <ul class="tag-list">
+                  {item.tags.map((tag) => (
+                    <li>
+                      <Check size={15} aria-hidden="true" />
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
           )}
         </div>
       </article>
@@ -128,6 +179,8 @@ const items = [
     .technical-panel[hidden] { display: grid !important; }
     .tab-list { display: none !important; }
     .tab-panels { display: grid; gap: 24px; }
+    .profile-thumb-list { display: none !important; }
+    [data-profile-image][hidden], [data-profile-copy][hidden] { display: block !important; }
   </style>
 </noscript>
 
@@ -265,7 +318,7 @@ const items = [
     font-size: clamp(1.75rem, 2.6vw, 2.5rem);
   }
 
-  .panel-copy > p {
+  .panel-copy p {
     margin-bottom: 26px;
     color: var(--muted);
     font-size: 0.94rem;
@@ -358,7 +411,7 @@ const items = [
 
     .tab-list {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 8px;
     }
 
@@ -426,7 +479,6 @@ const items = [
   }
 
   .technical-panel--wide-image .panel-image img {
-    min-height: 430px;
     object-position: 55% 50%;
   }
 
@@ -439,10 +491,6 @@ const items = [
       grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.85fr);
     }
 
-    .technical-panel--wide-image .panel-image img {
-      min-height: 400px;
-    }
-
     .technical-panel--wide-image .panel-copy {
       padding: 36px 30px;
     }
@@ -451,10 +499,6 @@ const items = [
   @media (max-width: 960px) {
     .technical-panel--wide-image:not([hidden]) {
       grid-template-columns: minmax(0, 1.3fr) minmax(300px, 0.9fr);
-    }
-
-    .technical-panel--wide-image .panel-image img {
-      min-height: 400px;
     }
   }
 
@@ -472,6 +516,169 @@ const items = [
 
     .technical-panel--wide-image .panel-copy {
       padding: 28px 22px;
+    }
+  }
+
+  /* Panel 05 (tagli): uses the exact same column proportions and height
+     as the persiane panels (520px / 540px / 460px), with the drawing
+     contained inside the sage sheet so it never stretches the box. */
+  .technical-panel--drawing-image:not([hidden]) {
+    height: 520px;
+  }
+
+  .technical-panel--drawing-image .panel-image {
+    display: grid;
+    padding: clamp(20px, 2.5vw, 32px);
+    background: var(--line);
+    align-content: center;
+    place-items: center;
+  }
+
+  .technical-panel--drawing-image .panel-image img {
+    width: 100%;
+    max-height: 300px;
+    height: auto;
+    min-height: 0;
+    object-fit: contain;
+  }
+
+  /* Panel 05 profiles: compact copy spacing so title, short text, specs
+     and thumbnails stay inside the fixed 520px box. */
+  .technical-panel--drawing-image .panel-copy {
+    padding: clamp(24px, 3vw, 40px);
+  }
+
+  .technical-panel--drawing-image .panel-copy h3 {
+    margin-bottom: 12px;
+    font-size: clamp(1.4rem, 2vw, 1.85rem);
+    line-height: 1.18;
+  }
+
+  .technical-panel--drawing-image .panel-copy p {
+    margin-bottom: 16px;
+  }
+
+  .technical-panel--drawing-image .spec-list > div {
+    padding-block: 7px;
+  }
+
+  .profile-variant-image:not([hidden]) {
+    display: grid;
+    justify-items: center;
+    width: 100%;
+  }
+
+  .profile-placeholder {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 8px;
+    width: 100%;
+    aspect-ratio: 511 / 258;
+    padding: 20px;
+    border: 1.5px dashed rgb(6 46 80 / 40%);
+    color: var(--blue-ink);
+    text-align: center;
+  }
+
+  .profile-placeholder strong {
+    font-size: 1rem;
+  }
+
+  .profile-placeholder span {
+    color: var(--muted);
+    font-size: 0.82rem;
+  }
+
+  .profile-thumb-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 18px;
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .profile-thumb-heading {
+    flex-basis: 100%;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 750;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .profile-thumb {
+    display: grid;
+    flex: 1 1 88px;
+    min-width: 0;
+    justify-items: center;
+    gap: 5px;
+    padding: 6px 8px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.7rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 160ms ease, color 160ms ease, background-color 160ms ease;
+  }
+
+  .profile-thumb img {
+    width: 100%;
+    height: 40px;
+    object-fit: contain;
+    background: var(--line);
+  }
+
+  .profile-thumb-placeholder {
+    display: grid;
+    width: 100%;
+    height: 40px;
+    background: var(--line);
+    place-items: center;
+  }
+
+  .profile-thumb:hover {
+    border-color: var(--line-strong);
+    color: var(--blue-ink);
+  }
+
+  .profile-thumb.is-active {
+    border-color: var(--blue-ink);
+    color: var(--blue-ink);
+    box-shadow: inset 0 -3px 0 var(--yellow);
+  }
+
+  @media (max-width: 1100px) {
+    .technical-panel--drawing-image:not([hidden]) {
+      height: 540px;
+    }
+
+    .technical-panel--drawing-image .panel-copy {
+      padding: 24px 28px;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .technical-panel--drawing-image:not([hidden]) {
+      height: 460px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .technical-panel--drawing-image:not([hidden]) {
+      height: auto;
+    }
+
+    .technical-panel--drawing-image .panel-image img {
+      height: auto;
+      min-height: 0;
+      aspect-ratio: auto;
+      object-position: 50% 50%;
     }
   }
 </style>
