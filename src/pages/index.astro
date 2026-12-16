@@ -2,6 +2,7 @@
 import { getImage } from 'astro:assets';
 import {
   ArrowRight,
+  Check,
   ChevronLeft,
   ChevronRight,
   ChevronUp,
@@ -388,7 +389,10 @@ const audiences = [
                 <span>info@medisol.it</span>
               </a>
               <button type="button" class="copy-email-btn" data-copy-email="info@medisol.it">
-                <Copy size={14} aria-hidden="true" />
+                <span class="copy-btn-icon" aria-hidden="true">
+                  <Copy size={14} class="copy-icon-default" />
+                  <Check size={14} class="copy-icon-done" />
+                </span>
                 <span data-copy-label>Copia indirizzo email</span>
               </button>
             </div>
@@ -548,6 +552,7 @@ const audiences = [
         }, INTERVAL);
       };
 
+      let hasInitialized = false;
       const goTo = (index, { restart = true, announce = true } = {}) => {
         current = (index + slides.length) % slides.length;
         const activeSlide = slides[current];
@@ -567,7 +572,13 @@ const audiences = [
 
         if (liveRegion) {
           liveRegion.setAttribute('aria-live', announce ? 'polite' : 'off');
+          if (hasInitialized && !reduceMotion) {
+            liveRegion.classList.remove('is-swapping');
+            void liveRegion.offsetWidth;
+            liveRegion.classList.add('is-swapping');
+          }
         }
+        hasInitialized = true;
         if (badgeEl) badgeEl.textContent = `${activeSlide.dataset.group} · ${activeSlide.dataset.variant}`;
         if (titleEl) titleEl.textContent = activeSlide.dataset.title ?? '';
         if (captionEl) captionEl.textContent = activeSlide.dataset.caption ?? '';
@@ -715,6 +726,7 @@ const audiences = [
           }
           document.body.removeChild(tempInput);
         }
+        copyBtn.classList.toggle('is-copied', copied);
         if (copyLabel) copyLabel.textContent = copied ? 'Copiata!' : 'Copia indirizzo email';
         if (copyFeedback) {
           copyFeedback.textContent = copied
@@ -723,6 +735,7 @@ const audiences = [
         }
         if (copyTimeout) window.clearTimeout(copyTimeout);
         copyTimeout = window.setTimeout(() => {
+          copyBtn.classList.remove('is-copied');
           if (copyLabel) copyLabel.textContent = 'Copia indirizzo email';
           if (copyFeedback && copied) copyFeedback.textContent = '';
         }, 3600);
@@ -1007,6 +1020,15 @@ const audiences = [
     min-height: 76px;
   }
 
+  .showcase-caption.is-swapping {
+    animation: showcase-caption-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes showcase-caption-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
   .showcase-badge {
     display: inline-block;
     margin-bottom: 6px;
@@ -1286,6 +1308,14 @@ const audiences = [
     border-bottom: 1px solid var(--line);
   }
 
+  :global(.js) .process-step[data-reveal]:nth-child(2) {
+    transition-delay: 90ms;
+  }
+
+  :global(.js) .process-step[data-reveal]:nth-child(3) {
+    transition-delay: 180ms;
+  }
+
   .process-marker {
     display: flex;
     align-items: flex-start;
@@ -1310,6 +1340,12 @@ const audiences = [
     height: 4px;
     background: var(--yellow);
     content: '';
+    transform-origin: left center;
+    transition: transform 420ms cubic-bezier(0.16, 1, 0.3, 1) 240ms;
+  }
+
+  :global(.js) .process-step[data-reveal]:not(.is-visible) .process-marker--accent::after {
+    transform: scaleX(0);
   }
 
   .process-body-head {
@@ -1511,7 +1547,7 @@ const audiences = [
     padding: clamp(26px, 3.2vw, 38px);
     border: 1px solid rgb(255 255 255 / 22%);
     background: rgb(6 46 80 / 56%);
-    transition: border-color 300ms ease, background-color 300ms ease;
+    transition: border-color 360ms ease, background-color 360ms ease;
   }
 
   .contact-path > * {
@@ -1528,16 +1564,16 @@ const audiences = [
     position: absolute;
     z-index: 0;
     inset: 0;
-    border: 1px solid var(--yellow);
-    background: rgb(243 245 27 / 12%);
+    border: 2px solid var(--yellow);
+    background: rgb(243 245 27 / 20%);
     content: '';
     pointer-events: none;
-    animation: contact-path-flash 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: contact-path-flash 1600ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   @keyframes contact-path-flash {
-    from { opacity: 1; }
-    to { opacity: 0; }
+    0%, 35% { opacity: 1; }
+    100% { opacity: 0; }
   }
 
   .contact-path--partner {
@@ -1565,9 +1601,32 @@ const audiences = [
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .showcase-caption.is-swapping {
+      animation: none;
+    }
+
+    :global(.js) .process-step[data-reveal]:nth-child(2),
+    :global(.js) .process-step[data-reveal]:nth-child(3) {
+      transition-delay: 0ms;
+    }
+
+    .process-marker--accent::after {
+      transition: none;
+    }
+
+    :global(.js) .process-step[data-reveal]:not(.is-visible) .process-marker--accent::after {
+      transform: scaleX(1);
+    }
+
     .contact-path:target::after {
       animation: none;
       opacity: 0;
+    }
+
+    .copy-icon-default,
+    .copy-icon-done {
+      transition: opacity 120ms ease;
+      transform: none;
     }
   }
 
@@ -1670,9 +1729,46 @@ const audiences = [
     background: var(--yellow);
   }
 
+  .copy-email-btn.is-copied:not(:hover) {
+    border-color: var(--yellow);
+    color: var(--yellow);
+  }
+
+  .copy-btn-icon {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+  }
+
   .copy-email-btn svg {
     width: 15px;
     height: 15px;
+  }
+
+  .copy-icon-default,
+  .copy-icon-done {
+    position: absolute;
+    inset: 0;
+    transition: opacity 150ms ease, transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .copy-icon-done {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  .copy-email-btn.is-copied .copy-icon-default {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  .copy-email-btn.is-copied .copy-icon-done {
+    opacity: 1;
+    transform: scale(1);
   }
 
   .copy-feedback {
