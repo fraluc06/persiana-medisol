@@ -350,76 +350,122 @@ const audiences = [
           <p>Privati, serramentisti e progettisti: Medisol progetta e distribuisce i profili a Sora in collaborazione con le migliori trafilerie e verniciature d’Italia.</p>
         </div>
 
-        <div class="contact-paths" data-reveal>
-          <div class="contact-path" id="contatti-privati">
-            <h3>Per la tua casa e i progetti</h3>
-            <p>Scrivici comune, provincia e tipo di intervento (o progetto architettonico): ti mettiamo in contatto con il produttore autorizzato Medisol più vicino.</p>
-            <a
-              class="button button--light contact-path-cta"
-              href="mailto:info@medisol.it?subject=Richiesta%20informazioni%20Persiana%20Medisol&body=Buongiorno%20Medisol%2C%0A%0AComune%20e%20provincia%3A%20%0AProfilo%20(privato%20%2F%20architetto%20%2F%20impresa)%3A%20%0ATipo%20di%20intervento%3A%20%0ADettagli%3A%20"
-            >
-              Scrivici per informazioni
-              <ArrowRight size={18} aria-hidden="true" />
-            </a>
-          </div>
+        <div class="contact-hub" data-reveal data-contact-hub>
+          <span class="contact-anchor" id="contatti-privati" aria-hidden="true"></span>
+          <span class="contact-anchor" id="contatti-partner" aria-hidden="true"></span>
 
-          <div class="contact-path contact-path--partner" id="contatti-partner">
-            <h3>Per serramentisti — diventa partner</h3>
-            <p>Indicaci azienda e provincia: verifichiamo la copertura di zona e condividiamo catalogo profili certificati CE/QUALICOAT, accessori compatibili e condizioni di fornitura.</p>
-            <a
-              class="button button--yellow contact-path-cta"
-              href="mailto:info@medisol.it?subject=Candidatura%20Produttore%20Autorizzato%20Medisol&body=Buongiorno%20Medisol%2C%0A%0AAzienda%3A%20%0AProvincia%3A%20%0AReferente%20e%20telefono%3A%20%0AMessaggio%3A%20"
-            >
-              Candidati come produttore
-              <ArrowRight size={18} aria-hidden="true" />
-            </a>
-          </div>
-        </div>
-
-        <p class="contact-reassurance" data-reveal>
-          I link aprono il tuo programma di posta. Se usi Gmail o altre webmail, copia <strong>info@medisol.it</strong> qui sotto o scrivici su WhatsApp. Nessun cookie, nessun modulo online e nessuna profilazione (<a href="/privacy-policy/">informativa privacy</a>).
-        </p>
-
-        <div class="contact-direct-bar" data-reveal>
-          <div class="contact-direct-item">
-            <span class="direct-label">Email diretta</span>
-            <div class="direct-email-row">
-              <a class="direct-value inline-link" href="mailto:info@medisol.it">
-                <Mail size={16} aria-hidden="true" />
-                <span>info@medisol.it</span>
-              </a>
-              <button type="button" class="copy-email-btn" data-copy-email="info@medisol.it">
-                <span class="copy-btn-icon" aria-hidden="true">
-                  <Copy size={14} class="copy-icon-default" />
-                  <Check size={14} class="copy-icon-done" />
-                </span>
-                <span data-copy-label>Copia indirizzo email</span>
+          <div class="contact-guided" data-contact-guided>
+            <span class="direct-label contact-switcher-label" id="contact-switcher-label">Scegli il tuo profilo</span>
+            <div class="contact-tabs" role="tablist" aria-labelledby="contact-switcher-label" data-contact-tabs data-active="privati">
+              <button
+                type="button"
+                class="contact-tab is-active"
+                role="tab"
+                id="tab-contact-privati"
+                aria-selected="true"
+                aria-controls="panel-contact-privati"
+                data-contact-tab="privati"
+              >
+                Privati e progettisti
+              </button>
+              <button
+                type="button"
+                class="contact-tab"
+                role="tab"
+                id="tab-contact-partner"
+                aria-selected="false"
+                aria-controls="panel-contact-partner"
+                data-contact-tab="partner"
+              >
+                Serramentisti e partner
               </button>
             </div>
-            <span class="copy-feedback" role="status" aria-live="polite" data-copy-feedback></span>
+
+            <div class="contact-panels">
+              <div
+                class="contact-panel is-active"
+                role="tabpanel"
+                id="panel-contact-privati"
+                aria-labelledby="tab-contact-privati"
+                data-contact-panel="privati"
+              >
+                <h3>Per la tua casa e i progetti</h3>
+                <p>Scrivici comune, provincia e tipo di intervento (o progetto architettonico): ti mettiamo in contatto con il produttore autorizzato Medisol più vicino.</p>
+                <a
+                  class="button button--yellow contact-panel-cta"
+                  href="mailto:info@medisol.it?subject=Richiesta%20informazioni%20Persiana%20Medisol&body=Buongiorno%20Medisol%2C%0A%0AComune%20e%20provincia%3A%20%0AProfilo%20(privato%20%2F%20architetto%20%2F%20impresa)%3A%20%0ATipo%20di%20intervento%3A%20%0ADettagli%3A%20"
+                >
+                  Scrivici per informazioni
+                  <ArrowRight size={18} aria-hidden="true" />
+                </a>
+              </div>
+
+              <div
+                class="contact-panel"
+                role="tabpanel"
+                id="panel-contact-partner"
+                aria-labelledby="tab-contact-partner"
+                data-contact-panel="partner"
+                hidden
+              >
+                <h3>Per serramentisti — diventa partner</h3>
+                <p>Indicaci azienda e provincia: verifichiamo la copertura di zona e condividiamo catalogo profili certificati CE/QUALICOAT, accessori compatibili e condizioni di fornitura.</p>
+                <a
+                  class="button button--yellow contact-panel-cta"
+                  href="mailto:info@medisol.it?subject=Candidatura%20Produttore%20Autorizzato%20Medisol&body=Buongiorno%20Medisol%2C%0A%0AAzienda%3A%20%0AProvincia%3A%20%0AReferente%20e%20telefono%3A%20%0AMessaggio%3A%20"
+                >
+                  Candidati come produttore
+                  <ArrowRight size={18} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
+
+            <p class="contact-reassurance">
+              Il pulsante apre il tuo programma di posta con il testo precompilato. Se usi Gmail o altre webmail, copia l’indirizzo qui accanto o scrivici su WhatsApp. Nessun cookie e nessuna profilazione (<a href="/privacy-policy/">informativa privacy</a>).
+            </p>
           </div>
 
-          <div class="contact-direct-item">
-            <span class="direct-label">WhatsApp</span>
-            <a
-              class="direct-value inline-link"
-              href="https://wa.me/393392119790"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp (+39) 339 2119790 — solo messaggi, si apre in una nuova scheda"
-            >
-              <Icon name="whatsapp" size={16} />
-              <span class="tabular">(+39) 339 2119790</span>
-              <ExternalLink size={14} aria-hidden="true" />
-              <span class="sr-only"> (si apre in una nuova scheda)</span>
-            </a>
-            <span class="direct-note">solo messaggi (WhatsApp / Telegram)</span>
-          </div>
+          <aside class="contact-direct" aria-label="Recapiti diretti Medisol">
+            <div class="contact-direct-item">
+              <span class="direct-label">Email diretta</span>
+              <div class="direct-email-row">
+                <a class="direct-value inline-link" href="mailto:info@medisol.it">
+                  <Mail size={16} aria-hidden="true" />
+                  <span>info@medisol.it</span>
+                </a>
+                <button type="button" class="copy-email-btn" data-copy-email="info@medisol.it">
+                  <span class="copy-btn-icon" aria-hidden="true">
+                    <Copy size={14} class="copy-icon-default" />
+                    <Check size={14} class="copy-icon-done" />
+                  </span>
+                  <span data-copy-label>Copia indirizzo email</span>
+                </button>
+              </div>
+              <span class="copy-feedback" role="status" aria-live="polite" data-copy-feedback></span>
+            </div>
 
-          <div class="contact-direct-item">
-            <span class="direct-label">Sede e stabilimento</span>
-            <span class="direct-address">Via dell’Industria, snc — 03039 Sora (FR)</span>
-          </div>
+            <div class="contact-direct-item">
+              <span class="direct-label">WhatsApp</span>
+              <a
+                class="direct-value inline-link"
+                href="https://wa.me/393392119790"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp (+39) 339 2119790 — solo messaggi, si apre in una nuova scheda"
+              >
+                <Icon name="whatsapp" size={16} />
+                <span class="tabular">(+39) 339 2119790</span>
+                <ExternalLink size={14} aria-hidden="true" />
+                <span class="sr-only"> (si apre in una nuova scheda)</span>
+              </a>
+              <span class="direct-note">solo messaggi (WhatsApp / Telegram)</span>
+            </div>
+
+            <div class="contact-direct-item">
+              <span class="direct-label">Sede e stabilimento</span>
+              <span class="direct-address">Via dell’Industria, snc — 03039 Sora (FR)</span>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
@@ -739,6 +785,83 @@ const audiences = [
           if (copyLabel) copyLabel.textContent = 'Copia indirizzo email';
           if (copyFeedback && copied) copyFeedback.textContent = '';
         }, 3600);
+      });
+    }
+
+    // Unified contact hub: audience tab switcher & deep-link anchor sync
+    const contactHub = document.querySelector('[data-contact-hub]');
+    if (contactHub) {
+      const contactTablist = contactHub.querySelector('[data-contact-tabs]');
+      const contactTabs = Array.from(contactHub.querySelectorAll('[data-contact-tab]'));
+      const contactPanels = Array.from(contactHub.querySelectorAll('[data-contact-panel]'));
+      const contactGuided = contactHub.querySelector('[data-contact-guided]');
+      let activeKey = 'privati';
+
+      const activateContactTab = (key, { highlight = false } = {}) => {
+        const dir = key === activeKey ? 0 : key === 'partner' ? 1 : -1;
+        activeKey = key;
+
+        if (contactTablist) {
+          contactTablist.setAttribute('data-active', key);
+        }
+
+        contactTabs.forEach((tab) => {
+          const isMatch = tab.getAttribute('data-contact-tab') === key;
+          tab.classList.toggle('is-active', isMatch);
+          tab.setAttribute('aria-selected', String(isMatch));
+        });
+
+        contactPanels.forEach((panel) => {
+          const isMatch = panel.getAttribute('data-contact-panel') === key;
+          if (isMatch && panel instanceof HTMLElement) {
+            panel.style.setProperty('--panel-dir', String(dir || 1));
+          }
+          panel.classList.toggle('is-active', isMatch);
+          panel.hidden = !isMatch;
+        });
+
+        if (highlight && contactGuided && !reduceMotion) {
+          contactGuided.classList.remove('is-highlighted');
+          void contactGuided.offsetWidth;
+          contactGuided.classList.add('is-highlighted');
+        }
+      };
+
+      contactTabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          const key = tab.getAttribute('data-contact-tab');
+          if (key) activateContactTab(key);
+        });
+
+        tab.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          const nextIdx = (idx + (event.key === 'ArrowRight' ? 1 : -1) + contactTabs.length) % contactTabs.length;
+          const nextTab = contactTabs[nextIdx];
+          const key = nextTab.getAttribute('data-contact-tab');
+          if (key) activateContactTab(key);
+          if (nextTab instanceof HTMLElement) nextTab.focus();
+        });
+      });
+
+      const syncFromHash = (highlight = false) => {
+        const hash = window.location.hash;
+        if (hash === '#contatti-partner') {
+          activateContactTab('partner', { highlight });
+        } else if (hash === '#contatti-privati') {
+          activateContactTab('privati', { highlight });
+        }
+      };
+
+      syncFromHash(false);
+      window.addEventListener('hashchange', () => syncFromHash(true));
+
+      document.querySelectorAll('a[href$="#contatti-privati"], a[href$="#contatti-partner"]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const href = link.getAttribute('href') ?? '';
+          const key = href.endsWith('#contatti-partner') ? 'partner' : 'privati';
+          activateContactTab(key, { highlight: true });
+        });
       });
     }
   </script>
@@ -1532,70 +1655,157 @@ const audiences = [
     line-height: 1.7;
   }
 
-  .contact-paths {
+  .contact-hub {
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
-    margin-bottom: 18px;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+    border: 1px solid rgb(255 255 255 / 22%);
+    background: rgb(6 46 80 / 64%);
   }
 
-  .contact-path {
-    position: relative;
+  .contact-anchor {
+    position: absolute;
+    top: 0;
+    left: 0;
     scroll-margin-top: 110px;
+    pointer-events: none;
+  }
+
+  .contact-guided {
+    position: relative;
     display: flex;
     flex-direction: column;
-    padding: clamp(26px, 3.2vw, 38px);
-    border: 1px solid rgb(255 255 255 / 22%);
-    background: rgb(6 46 80 / 56%);
-    transition: border-color 360ms ease, background-color 360ms ease;
+    padding: clamp(26px, 3.4vw, 40px);
   }
 
-  .contact-path > * {
+  .contact-guided > * {
     position: relative;
     z-index: 1;
   }
 
-  .contact-path:target {
-    border-color: var(--yellow);
-    background: rgb(6 46 80 / 88%);
-  }
-
-  .contact-path:target::after {
+  .contact-guided.is-highlighted::after {
     position: absolute;
     z-index: 0;
     inset: 0;
     border: 2px solid var(--yellow);
-    background: rgb(243 245 27 / 20%);
+    background: rgb(243 245 27 / 16%);
     content: '';
     pointer-events: none;
-    animation: contact-path-flash 1600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation: contact-path-flash 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
 
   @keyframes contact-path-flash {
-    0%, 35% { opacity: 1; }
+    0%, 30% { opacity: 1; }
     100% { opacity: 0; }
   }
 
-  .contact-path--partner {
-    border-color: rgb(243 245 27 / 48%);
-    background: rgb(6 46 80 / 78%);
+  .contact-switcher-label {
+    margin-bottom: 10px;
   }
 
-  .contact-path h3 {
-    margin-bottom: 14px;
+  .contact-tabs {
+    position: relative;
+    display: inline-grid;
+    grid-template-columns: 1fr 1fr;
+    align-self: flex-start;
+    gap: 4px;
+    padding: 4px;
+    margin-bottom: 26px;
+    border: 1px solid rgb(255 255 255 / 26%);
+    background: rgb(4 31 56 / 75%);
+  }
+
+  .contact-tabs::before {
+    position: absolute;
+    z-index: 0;
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+    width: calc(50% - 6px);
+    background: var(--white);
+    content: '';
+    pointer-events: none;
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .contact-tabs[data-active='partner']::before {
+    transform: translateX(calc(100% + 4px));
+  }
+
+  .contact-tab {
+    position: relative;
+    z-index: 1;
+    min-height: 44px;
+    padding: 9px 18px;
+    border: 0;
+    color: var(--on-dark);
+    background: transparent;
+    font-size: 0.84rem;
+    font-weight: 700;
+    text-align: center;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 200ms ease, background-color 180ms ease;
+  }
+
+  .contact-tab:hover:not(.is-active) {
+    color: var(--white);
+    background: rgb(255 255 255 / 8%);
+  }
+
+  .contact-tab.is-active {
+    color: var(--blue-deep);
+  }
+
+  .contact-panels {
+    display: grid;
+  }
+
+  .contact-panel {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact-panel[hidden] {
+    display: flex;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .contact-panel.is-active {
+    animation: contact-panel-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes contact-panel-in {
+    from {
+      opacity: 0;
+      transform: translateX(calc(var(--panel-dir, 1) * 12px));
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .contact-panel h3 {
+    margin-bottom: 12px;
     color: var(--white);
     font-size: clamp(1.35rem, 2.2vw, 1.7rem);
     line-height: 1.2;
   }
 
-  .contact-path p {
-    margin: 0 0 28px;
+  .contact-panel p {
+    max-width: 56ch;
+    margin: 0 0 24px;
     color: var(--on-dark-muted);
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     line-height: 1.7;
   }
 
-  .contact-path-cta {
+  .contact-panel-cta {
     align-self: flex-start;
     margin-top: auto;
   }
@@ -1618,8 +1828,16 @@ const audiences = [
       transform: scaleX(1);
     }
 
-    .contact-path:target::after {
+    .contact-tabs::before {
+      transition: none;
+    }
+
+    .contact-guided.is-highlighted::after,
+    .contact-panel.is-active {
       animation: none;
+    }
+
+    .contact-guided.is-highlighted::after {
       opacity: 0;
     }
 
@@ -1631,10 +1849,10 @@ const audiences = [
   }
 
   .contact-reassurance {
-    max-width: 68ch;
-    margin: 0 0 22px;
-    color: var(--on-dark);
-    font-size: 0.875rem;
+    max-width: 58ch;
+    margin: 22px 0 0;
+    color: var(--on-dark-muted);
+    font-size: 0.83rem;
     line-height: 1.65;
     text-wrap: pretty;
   }
@@ -1649,22 +1867,23 @@ const audiences = [
     text-underline-offset: 3px;
   }
 
-  .contact-direct-bar {
-    display: grid;
-    grid-template-columns: 1.35fr 0.85fr 1fr;
-    border: 1px solid rgb(255 255 255 / 22%);
-    background: rgb(6 46 80 / 68%);
+  .contact-direct {
+    display: flex;
+    flex-direction: column;
+    border-left: 1px solid rgb(255 255 255 / 18%);
+    background: rgb(6 46 80 / 48%);
   }
 
   .contact-direct-item {
     display: flex;
+    flex: 1 0 auto;
     flex-direction: column;
     justify-content: center;
-    padding: 20px 24px;
+    padding: 22px clamp(22px, 3vw, 32px);
   }
 
   .contact-direct-item + .contact-direct-item {
-    border-left: 1px solid rgb(255 255 255 / 16%);
+    border-top: 1px solid rgb(255 255 255 / 16%);
   }
 
   .direct-label {
@@ -1866,17 +2085,26 @@ const audiences = [
       min-height: 0;
     }
 
-    .contact-paths {
+    .contact-hub {
       grid-template-columns: 1fr;
     }
 
-    .contact-direct-bar {
-      grid-template-columns: 1fr;
-    }
-
-    .contact-direct-item + .contact-direct-item {
-      border-top: 1px solid rgb(255 255 255 / 16%);
+    .contact-direct {
+      border-top: 1px solid rgb(255 255 255 / 18%);
       border-left: 0;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .contact-tabs {
+      width: 100%;
+    }
+
+    .contact-tab {
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      line-height: 1.25;
+      white-space: normal;
     }
   }
 
