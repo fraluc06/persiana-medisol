@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowUp, Copy, ExternalLink, Mail } from '@lucide/astro';
+import { ArrowRight, ArrowUp, Copy, ExternalLink, Mail } from '@lucide/astro';
 import logo from '../assets/medisol-logo.svg';
 import Icon from './Icon.astro';
 
@@ -55,10 +55,6 @@ const partnerHref = `${sectionPrefix}#contatti-partner`;
             <span class="footer-copy-feedback" role="status" aria-live="polite" data-footer-copy-feedback></span>
           </div>
         </div>
-        <div class="footer-contact-links">
-          <a href={privateHref}>Richiedi informazioni</a>
-          <a href={partnerHref}>Diventa produttore partner</a>
-        </div>
       </div>
 
       <div class="footer-column footer-column--explore">
@@ -69,6 +65,17 @@ const partnerHref = `${sectionPrefix}#contatti-partner`;
         <a href="/privacy-policy/">Informativa privacy</a>
       </div>
     </div>
+
+    <nav class="footer-paths" aria-label="Percorsi di contatto">
+      <a href={privateHref}>
+        <span>Richiedi informazioni</span>
+        <ArrowRight size={17} aria-hidden="true" />
+      </a>
+      <a href={partnerHref}>
+        <span>Diventa produttore partner</span>
+        <ArrowRight size={17} aria-hidden="true" />
+      </a>
+    </nav>
 
     <div class="footer-bottom">
       <p>© {year} Medisol S.r.l. Tutti i diritti riservati.</p>
@@ -114,7 +121,7 @@ const partnerHref = `${sectionPrefix}#contatti-partner`;
     grid-template-columns: 1.5fr 0.8fr 1fr;
     grid-template-areas: "brand explore contacts";
     gap: 48px;
-    padding-bottom: 52px;
+    padding-bottom: 36px;
   }
 
   .footer-brand {
@@ -245,12 +252,45 @@ const partnerHref = `${sectionPrefix}#contatti-partner`;
     line-height: 1.4;
   }
 
-  .footer-contact-links {
+  .footer-paths {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+  }
+
+  .footer-paths a {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 4px;
-    margin-top: 10px;
+    min-height: 60px;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px 16px 0;
+    color: var(--blue-ink);
+    font-size: 0.88rem;
+    font-weight: 750;
+    line-height: 1.35;
+    transition: color 180ms ease;
+  }
+
+  .footer-paths a + a {
+    padding-right: 0;
+    padding-left: 28px;
+    border-left: 1px solid var(--line);
+  }
+
+  .footer-paths a:hover {
+    color: var(--blue);
+  }
+
+  .footer-paths a svg {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 auto;
+    color: var(--blue);
+    transition: transform 180ms ease;
+  }
+
+  .footer-paths a:hover svg {
+    transform: translateX(3px);
   }
 
   .footer-copy-btn {
@@ -334,6 +374,21 @@ const partnerHref = `${sectionPrefix}#contatti-partner`;
       min-height: 44px;
       display: inline-flex;
       align-items: center;
+    }
+
+    .footer-paths {
+      grid-template-columns: 1fr;
+    }
+
+    .footer-paths a {
+      min-height: 52px;
+      padding: 14px 0;
+    }
+
+    .footer-paths a + a {
+      padding-left: 0;
+      border-top: 1px solid var(--line);
+      border-left: 0;
     }
 
     .footer-bottom {
