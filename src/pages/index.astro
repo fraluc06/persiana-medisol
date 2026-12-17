@@ -49,7 +49,7 @@ const showcaseMedia = await Promise.all(
   }),
 );
 
-const yearsStep = Math.floor((new Date().getFullYear() - 1980) / 5) * 5;
+const years = new Date().getFullYear() - 1980;
 
 const audiences = [
   {
@@ -233,7 +233,7 @@ const audiences = [
     <section class="proof-bar" aria-label="I punti di forza Medisol">
       <div class="container proof-grid">
         <div class="proof-item">
-          <strong data-countup={yearsStep}>{yearsStep}<span>+</span></strong>
+          <strong data-countup={years}>{years}<span>+</span></strong>
           <p>Anni nel settore<br />dell’alluminio</p>
         </div>
         <div class="proof-item">
