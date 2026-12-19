@@ -14,6 +14,7 @@ import {
   Pause,
   Play,
   Recycle,
+  Send,
   Wrench,
 } from '@lucide/astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -421,7 +422,7 @@ const audiences = [
             </div>
 
             <p class="contact-reassurance">
-              Il pulsante apre il tuo programma di posta con il testo precompilato. Se usi Gmail o altre webmail, copia l’indirizzo qui accanto o scrivici su WhatsApp. Nessun cookie e nessuna profilazione (<a href="/privacy-policy/">informativa privacy</a>).
+              Il pulsante apre il tuo programma di posta con il testo precompilato. Se usi Gmail o altre webmail, copia l’indirizzo qui accanto o scrivici su WhatsApp o Telegram. Nessun cookie e nessuna profilazione (<a href="/privacy-policy/">informativa privacy</a>).
             </p>
           </div>
 
@@ -445,7 +446,7 @@ const audiences = [
             </div>
 
             <div class="contact-direct-item">
-              <span class="direct-label">WhatsApp</span>
+              <span class="direct-label">Solo messaggi</span>
               <a
                 class="direct-value inline-link"
                 href="https://wa.me/393392119790"
@@ -454,11 +455,22 @@ const audiences = [
                 aria-label="WhatsApp (+39) 339 2119790 — solo messaggi, si apre in una nuova scheda"
               >
                 <Icon name="whatsapp" size={16} />
-                <span class="tabular">(+39) 339 2119790</span>
+                <span class="tabular">WhatsApp (+39) 339 2119790</span>
                 <ExternalLink size={14} aria-hidden="true" />
                 <span class="sr-only"> (si apre in una nuova scheda)</span>
               </a>
-              <span class="direct-note">solo messaggi (WhatsApp / Telegram)</span>
+              <a
+                class="direct-value inline-link"
+                href="https://t.me/+393392119790"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Telegram (+39) 339 2119790 — solo messaggi, si apre in una nuova scheda"
+              >
+                <Send size={16} aria-hidden="true" />
+                <span>Telegram</span>
+                <ExternalLink size={14} aria-hidden="true" />
+                <span class="sr-only"> (si apre in una nuova scheda)</span>
+              </a>
             </div>
 
             <div class="contact-direct-item">

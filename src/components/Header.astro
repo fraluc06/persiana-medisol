@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowRight, ArrowUpRight, ExternalLink, Mail, X } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight, ExternalLink, Mail, Send, X } from '@lucide/astro';
 import logo from '../assets/medisol-logo.svg';
 import Icon from './Icon.astro';
 
@@ -71,6 +71,12 @@ const mobileLinks = [
       <a class="inline-link" href="https://wa.me/393392119790" target="_blank" rel="noopener noreferrer">
         <Icon name="whatsapp" size={16} />
         <span class="tabular">WhatsApp (+39) 339 2119790 · solo messaggi</span>
+        <ExternalLink size={14} aria-hidden="true" />
+        <span class="sr-only"> (si apre in una nuova scheda)</span>
+      </a>
+      <a class="inline-link" href="https://t.me/+393392119790" target="_blank" rel="noopener noreferrer">
+        <Send size={16} aria-hidden="true" />
+        <span>Telegram · solo messaggi</span>
         <ExternalLink size={14} aria-hidden="true" />
         <span class="sr-only"> (si apre in una nuova scheda)</span>
       </a>

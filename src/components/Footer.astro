@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowRight, ArrowUp, Copy, ExternalLink, Mail } from '@lucide/astro';
+import { ArrowRight, ArrowUp, Copy, ExternalLink, Mail, Send } from '@lucide/astro';
 import logo from '../assets/medisol-logo.svg';
 import Icon from './Icon.astro';
 
@@ -27,7 +27,7 @@ const partnerHref = `${sectionPrefix}#contatti-partner`;
         <h3 class="footer-heading">Contatti diretti</h3>
         <div class="footer-contact-block">
           <div class="footer-contact-row">
-            <span class="footer-contact-label">WhatsApp</span>
+            <span class="footer-contact-label">Solo messaggi</span>
             <a
               class="footer-contact-link inline-link"
               href="https://wa.me/393392119790"
@@ -36,10 +36,20 @@ const partnerHref = `${sectionPrefix}#contatti-partner`;
               aria-label="WhatsApp (+39) 339 2119790 — solo messaggi, si apre in una nuova scheda"
             >
               <Icon name="whatsapp" size={14} />
-              <span class="tabular">(+39) 339 2119790</span>
+              <span class="tabular">WhatsApp (+39) 339 2119790</span>
               <ExternalLink size={12} aria-hidden="true" />
             </a>
-            <span class="footer-contact-note">solo messaggi (WhatsApp / Telegram)</span>
+            <a
+              class="footer-contact-link inline-link"
+              href="https://t.me/+393392119790"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Telegram (+39) 339 2119790 — solo messaggi, si apre in una nuova scheda"
+            >
+              <Send size={14} aria-hidden="true" />
+              <span>Telegram</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
           </div>
 
           <div class="footer-contact-row footer-email-row">
